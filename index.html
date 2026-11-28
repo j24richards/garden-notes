@@ -29,8 +29,9 @@
 <style>
 /* Layout idea: leather-bound journal spine (nav) beside a cool paper page; cards for work, serif only for headings. */
 :root{
-  --bg:#EDF0E8; --surface:#FAFBF7; --ink:#1D2A22; --muted:#5B6A60; --line:#D3D9CC;
-  --accent:#6B4423; --accent-ink:#FFFFFF; --moss:#3F6B3A; --warn:#A5471B; --info:#2D5F7A; --wash:#E3E9DB;
+  --bg:#F2EFE4; --surface:#FFFDF8; --ink:#1F2A1F; --muted:#5E6A58; --line:#DCD5C3;
+  --accent:#6B4423; --accent-ink:#FFFFFF; --moss:#3F6B3A; --warn:#A5471B; --info:#2D5F7A; --wash:#EAEFE0;
+  --sage:#8FA67E; --leafbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%233F6B3A' fill-opacity='.045'%3E%3Cpath d='M20 34c8-10 20-10 26-4-8 8-18 10-26 4z'/%3E%3Cpath d='M86 92c-6-11-2-22 6-25 3 10-1 20-6 25z'/%3E%3C/g%3E%3C/svg%3E");
   --font-display:"Young Serif", Georgia, "Times New Roman", serif;
   --font-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -38,14 +39,16 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#131A15; --surface:#1B241E; --ink:#E6EBE3; --muted:#9AA89D; --line:#2D3830;
-    --accent:#D1A06B; --accent-ink:#1B1409; --moss:#8DBB84; --warn:#E08A5A; --info:#7FB4CF; --wash:#232E26;
+    --bg:#121A14; --surface:#1A251D; --ink:#E6EBE3; --muted:#9AA89D; --line:#2C3A2F;
+    --accent:#D1A06B; --accent-ink:#1B1409; --moss:#8DBB84; --warn:#E08A5A; --info:#7FB4CF; --wash:#22302A;
+    --sage:#6F8A61; --leafbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%238DBB84' fill-opacity='.05'%3E%3Cpath d='M20 34c8-10 20-10 26-4-8 8-18 10-26 4z'/%3E%3Cpath d='M86 92c-6-11-2-22 6-25 3 10-1 20-6 25z'/%3E%3C/g%3E%3C/svg%3E");
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#131A15; --surface:#1B241E; --ink:#E6EBE3; --muted:#9AA89D; --line:#2D3830;
-  --accent:#D1A06B; --accent-ink:#1B1409; --moss:#8DBB84; --warn:#E08A5A; --info:#7FB4CF; --wash:#232E26;
+  --bg:#121A14; --surface:#1A251D; --ink:#E6EBE3; --muted:#9AA89D; --line:#2C3A2F;
+  --accent:#D1A06B; --accent-ink:#1B1409; --moss:#8DBB84; --warn:#E08A5A; --info:#7FB4CF; --wash:#22302A;
+  --sage:#6F8A61; --leafbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%238DBB84' fill-opacity='.05'%3E%3Cpath d='M20 34c8-10 20-10 26-4-8 8-18 10-26 4z'/%3E%3Cpath d='M86 92c-6-11-2-22 6-25 3 10-1 20-6 25z'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -166,32 +169,75 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 }
 .print-only{display:none}
 @media print{.print-only{display:block}}
+/* Garden touches: leaf texture, vine divider, nav icons, leaf headings, colored seed tags */
+body{background-color:var(--bg);background-image:linear-gradient(180deg,color-mix(in srgb,var(--sage) 16%,transparent),transparent 280px),var(--leafbg);background-repeat:no-repeat,repeat}
+.brand h1{display:flex;align-items:center;gap:10px}
+.brand h1 svg{width:34px;height:34px;flex:none;color:var(--moss)}
+.vine{max-width:880px;margin:0 auto;height:22px;padding:0 16px}
+.vine svg{width:100%;height:22px;display:block;color:var(--sage)}
+.card{border-radius:14px;box-shadow:0 1px 2px rgba(60,48,28,.05),0 4px 14px rgba(60,48,28,.04)}
+.section-h h2{display:flex;align-items:center;gap:8px}
+.section-h h2::before{content:"";width:14px;height:14px;flex:none;background:var(--moss);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14C2 6 7 2 14 2c0 7-4 12-12 12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14C2 6 7 2 14 2c0 7-4 12-12 12z'/%3E%3C/svg%3E") center/contain no-repeat}
+.season{font-size:.85rem;color:var(--moss);font-weight:600}
+.nav{border-top:3px solid var(--sage)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button svg{width:20px;height:20px;flex:none}
+@media (min-width:900px){body{padding-left:156px}.nav{width:140px;border-top:0;border-right:3px solid var(--sage)}.nav button{flex-direction:row;gap:10px}}
+.badge[data-cat="Flowers"]{background:#F7E3EA;color:#8A2E50;border-color:#EBC6D3}
+.badge[data-cat="Herbs"]{background:#E3EDDC;color:#35592F;border-color:#C9DABE}
+.badge[data-cat="Vegetables"]{background:#F8E2D6;color:#93391C;border-color:#EDC6B2}
+.badge[data-cat="Beans & Peas"]{background:#F0E7D3;color:#6B4E1E;border-color:#DFD0AE}
+.badge[data-cat="Extra packets"]{background:#E9E5F3;color:#4E4380;border-color:#D3CCE8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge[data-cat]{background:transparent;color:var(--ink)}}
+:root[data-theme="dark"] .badge[data-cat]{background:transparent;color:var(--ink)}
+@media print{body{background:#fff !important}.vine{display:none}}
+.wx-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.wx-d{background:var(--wash);border-radius:8px;padding:6px 2px;font-size:.78rem;line-height:1.3}
+.wx-d b{display:block;font-size:.74rem;color:var(--muted)}
+.wx-d .hi{font-weight:700;font-size:.92rem}
+.wx-d .lo{color:var(--info)}
+.wx-d .pp{color:var(--muted);font-size:.7rem}
+.wx-v{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
+.wx-v i{flex:none;width:10px;height:10px;border-radius:99px;margin-top:7px;background:var(--moss)}
+.wx-v.warn i{background:var(--warn)}.wx-v.info i{background:var(--info)}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.lib-meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.src{font-size:.8rem;color:var(--muted)}
+.src a{color:var(--info)}
+.map svg{width:100%;height:auto;display:block}
+.map .bedr{cursor:pointer}
+.map .bedr:hover rect,.map .bedr:focus rect,.map .bedr:hover ellipse,.map .bedr:focus ellipse{stroke:var(--accent);stroke-width:3}
+.card.hl{outline:3px solid var(--sage);outline-offset:2px}
+.mo li{margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
+<script>(function(){var t='light';try{t=localStorage.getItem('garden-theme')||'light'}catch(e){}if(t!=='auto')document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <h1>Garden Notes</h1>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 16C16 10 12 7 5 7c0 6 4 9 11 9z" fill="currentColor"/><path d="M16 14c0-6 4-9 11-9 0 6-4 9-11 9z" fill="currentColor" opacity=".75"/><path d="M9 28h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Garden Notes</h1>
     <div class="sub">Amesbury, MA · Zone 6a · last frost about May 5–10 · first fall frost about Oct 5–10</div>
   </div>
   <div class="tools">
     <span class="status" id="saveStatus" aria-live="polite">Loading…</span>
     <button class="btn small" id="installBtn" hidden>Install app</button>
     <button class="btn small" id="printBtn" title="Print this tab for your journal">Print</button>
+    <button class="btn small" id="themeBtn" title="Switch light, dark or match your phone">Light</button>
     <button class="btn small" id="authBtn" hidden>Sign in</button>
     <button class="btn small" id="pubToggle" aria-pressed="false" title="Hides personal pages and notes, shows only what could go public">Public preview</button>
   </div>
 </header>
+<div class="vine" aria-hidden="true"><svg viewBox="0 0 800 22" preserveAspectRatio="none"><path d="M0 11c60-8 120 8 180 0s120-8 180 0 120 8 180 0 120-8 180 0 60 4 80 0" stroke="currentColor" stroke-width="1.5" fill="none"/><g fill="currentColor"><path d="M120 8c6-7 14-7 18-3-6 5-12 6-18 3z"/><path d="M300 14c6 7 14 7 18 3-6-5-12-6-18-3z"/><path d="M480 8c6-7 14-7 18-3-6 5-12 6-18 3z"/><path d="M660 14c6 7 14 7 18 3-6-5-12-6-18-3z"/></g></svg></div>
 <main class="wrap" id="view" tabindex="-1"></main>
 <nav class="nav" aria-label="Sections">
-  <button data-tab="today" class="priv-only">Today</button>
-  <button data-tab="seeds">Seeds</button>
-  <button data-tab="calendar">Calendar</button>
-  <button data-tab="log" class="priv-only">Log</button>
-  <button data-tab="yard" class="priv-only">Yard</button>
-  <button data-tab="water" class="priv-only">Water</button>
-  <button data-tab="guides">Guides</button>
+  <button data-tab="today" class="priv-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button>
+  <button data-tab="seeds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6-8-6 0 4 3 6 8 6z"/><path d="M12 11c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg><span>Seeds</span></button>
+  <button data-tab="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+  <button data-tab="log" class="priv-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>Log</span></button>
+  <button data-tab="yard" class="priv-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18v6H3z"/><path d="M6 13V8M18 13V8M6 8c0-2 2-3 3-3M18 8c0-2-2-3-3-3"/><path d="M12 13V9"/></svg><span>Yard</span></button>
+  <button data-tab="water" class="priv-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Water</span></button>
+  <button data-tab="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg><span>Guides</span></button>
 </nav>
 
 <script src="data.js"></script>
@@ -219,6 +265,7 @@ function defaults(){return{v:1,stages:{},notes:{},done:{},custom:[],log:[
 ],checks:{},pub:false,straw:{},bedNames:{b1:'Bed 1',b2:'Bed 2',b3:'Oval metal bed'},bedNotes:{b1:'4×8 ft charred wood bed with a wire cage.',b2:'4×8 ft charred wood bed with a wire cage.',b3:'Oval metal bed, about 6 ft long, 2–2.5 ft wide, 2 ft tall.'},bedlog:[BS26()].concat(BED26()),mig:{bs26:true,bed26:true},patches:[],temps:[],seedlog:[],archive:{},water:{area:97,target:1,barrels:2,gal:60,roof:''},waterlog:[],harvest:[],soiltemp:[],inv:{e5:{left:'',year:'2024'},e10:{left:'',year:'2023'}}}}
 let state=defaults();
 let rollArm=false, phArm='', delArm='', dl=null;
+let libView='guides', libQ='', wx=null, wxBusy=false;
 let tab='today', calYM=null, seedFilter='All', seedSort='plan', seedQ='', openSeeds=new Set(), logFilter='All';
 
 function mergeState(s){const d=defaults();if(!s||typeof s!=='object')return d;
@@ -345,6 +392,52 @@ function strawCard(t0,sw){
  else if(sw.freeze){body='Hard freeze logged '+esc(sw.freeze)+'. Cover the crowns with loose straw now.';btn='<button class="btn small primary" data-act="straw-on">Straw is on</button> <button class="btn small ghost" data-act="straw-undo">Undo</button>'}
  else{body='Cover the strawberries after the first hard freeze (28°F or lower). If none by early December, cover anyway.';btn='<button class="btn small primary" data-act="straw-freeze">Hard freeze happened</button>'}
  return '<div class="card flag"><div class="muted mono">Strawberries along the rock wall</div><p style="margin:6px 0">'+body+'</p>'+btn+'</div>'}
+/* ---------- Weather (National Weather Service, free, no key) ---------- */
+const WX_LAT=42.8584,WX_LON=-70.93,WX_KEY='garden-wx-v1';
+function wxDays(periods){const m={};(periods||[]).forEach(p=>{const d=String(p.startTime).slice(0,10);m[d]=m[d]||{d:d};const t=Number(p.temperature);const pop=p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value!=null?Number(p.probabilityOfPrecipitation.value):0;
+ if(p.isDaytime){m[d].hi=t;m[d].sf=p.shortForecast;m[d].pop=Math.max(m[d].pop||0,pop)}else{m[d].lo=t;m[d].popN=pop;if(!m[d].sf)m[d].sf=p.shortForecast}});
+ const out=Object.values(m).sort((a,b)=>a.d<b.d?-1:1);
+ // a night's low belongs to the evening it starts; also use the next morning as that day's low when missing
+ return out.slice(0,7)}
+function wxVerdicts(days,now){const v=[];if(!days||!days.length)return v;const m=now.getMonth(),md=(m+1)*100+now.getDate();
+ const dn=d=>{const x=pd(d.d);return diffDays(x,today0())===0?'today':diffDays(x,today0())===1?'tomorrow':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]};
+ const lows=days.filter(d=>isFinite(d.lo));
+ const hard=lows.find(d=>d.lo<=28);
+ if(hard&&(m>=8||m<=4)){let t='Hard freeze '+dn(hard)+' (low '+hard.lo+'°F).';const sw=state.straw||{};if(m>=9&&!sw.on)t+=' The strawberry straw can go on after it.';if(m>=2&&m<=4)t+=' Protect anything already planted.';v.push(['warn',t])}
+ const fr=lows.find(d=>d.lo<=34&&d.lo>28);
+ if(fr&&!hard&&((md>=415&&md<=615)||(md>=915&&md<=1031)))v.push(['warn','Frost possible '+dn(fr)+' (low '+fr.lo+'°F). Cover tender plants and hold off transplanting.']);
+ if(m>=10||m<=1){const n3=days.slice(0,3).filter(d=>isFinite(d.hi));if(n3.length){const mx=Math.max.apply(null,n3.map(d=>d.hi));
+  if(mx<=50){const wet=days[0]&&days[0].pop>=60;v.push(['good','Good dormant-sowing weather: highs stay at '+mx+'°F or below for 3 days.'+(wet?' Rain likely today, so pick a dry day.':'')])}
+  else if(mx>=55){let gi=-1;for(let i=1;i<days.length-1;i++){const a=days[i],c=days[i+1];if(isFinite(a.hi)&&isFinite(c.hi)&&a.hi<=50&&c.hi<=50&&(a.pop||0)<50){gi=i;break}}
+   v.push(['info','Too warm to dormant-sow now (a high of '+mx+'°F in the next 3 days).'+(gi>0?' Better: '+dn(days[gi])+' or '+dn(days[gi+1])+' (highs '+days[gi].hi+'°F and '+days[gi+1].hi+'°F).':' Wait for highs under about 50°F so seed stays put until spring.')])}
+  else v.push(['info','Borderline for dormant sowing (a high of '+mx+'°F). Colder is better.'])}}
+ if(md>=501&&md<=615){const n5=days.slice(0,5).filter(d=>isFinite(d.lo));if(n5.length>=4&&Math.min.apply(null,n5.map(d=>d.lo))>=50)v.push(['good','Nights stay at 50°F or warmer: fine for setting out tomatoes and peppers (check soil is 60°F).'])}
+ if(m>=5&&m<=7){const hot=days.find(d=>d.hi>=90);if(hot)v.push(['warn','Heat '+dn(hot)+' ('+hot.hi+'°F). Water deeply that morning.'])}
+ if(m>=3&&m<=9){const rn=days.slice(0,2).find(d=>(d.pop||0)>=60);if(rn)v.push(['info','Rain likely '+dn(rn)+' ('+rn.pop+'%). Hold off watering until after.'])}
+ if(!v.length)v.push(['good','Nothing urgent in the 7-day forecast.']);
+ return v}
+function wxHTML(){
+ if(!wx)return '<div class="muted mono">Weather · Amesbury</div><p class="muted" style="margin:6px 0 0">'+(wxBusy?'Loading the forecast…':'Forecast not loaded. It needs an internet connection.')+'</p>';
+ const days=wx.days,now=new Date();const v=wxVerdicts(days,now);
+ const age=Math.round((Date.now()-wx.t)/60000);
+ return '<div class="muted mono">Weather · Amesbury</div>'
+  +v.map(x=>'<div class="wx-v '+x[0]+'"><i></i><div>'+esc(x[1])+'</div></div>').join('')
+  +'<div class="wx-days">'+days.map(d=>{const x=pd(d.d);return '<div class="wx-d" title="'+esc(d.sf||'')+'"><b>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]+'</b><span class="hi">'+(isFinite(d.hi)?d.hi+'°':'–')+'</span><br><span class="lo">'+(isFinite(d.lo)?d.lo+'°':'–')+'</span><br><span class="pp">'+(d.pop?d.pop+'%':'')+'</span></div>'}).join('')+'</div>'
+  +'<p class="src" style="margin:8px 0 0">National Weather Service forecast'+(age>90?', saved '+(age<1440?Math.round(age/60)+' h':Math.round(age/1440)+' d')+' ago':'')+'. Highs, lows and rain chance. Thresholds are common rules of thumb.</p>'}
+function wxPaint(){const c=document.getElementById('wxCard');if(c)c.innerHTML=wxHTML()}
+async function wxLoad(){
+ if(!wx){try{const c=JSON.parse(localStorage.getItem(WX_KEY)||'null');if(c&&c.days)wx=c}catch(e){}}
+ if(wx&&Date.now()-wx.t<45*60000){wxPaint();return}
+ if(wxBusy)return;wxBusy=true;wxPaint();
+ try{const h={headers:{'Accept':'application/geo+json'}};
+  const pt=await withTimeout(fetch('https://api.weather.gov/points/'+WX_LAT+','+WX_LON,h).then(r=>r.ok?r.json():null),12000);
+  const fu=pt&&pt.properties&&pt.properties.forecast;
+  const fc=fu?await withTimeout(fetch(fu,h).then(r=>r.ok?r.json():null),12000):null;
+  const per=fc&&fc.properties&&fc.properties.periods;
+  if(per&&per.length){wx={t:Date.now(),days:wxDays(per)};try{localStorage.setItem(WX_KEY,JSON.stringify(wx))}catch(e){}}
+ }catch(e){}
+ wxBusy=false;wxPaint()}
+
 function renderToday(){
  const t0=today0();
  const all=TASKS.concat(QUESTIONS.map(q=>({id:q.id,t:q.t,note:q.n,a:'Question'})),state.custom.map(c=>Object.assign({custom:true,a:'Mine'},c)));
@@ -358,7 +451,8 @@ function renderToday(){
  const thx=y=>{const f=new Date(y,10,1);return new Date(y,10,1+((4-f.getDay()+7)%7)+21)};
  let ty=t0.getFullYear();if(t0>thx(ty))ty++;
  const tg=thx(ty);const ds={s:new Date(ty,8,6)};
- let h='<div class="section-h"><h2>'+fmtFull(t0)+'</h2></div>';
+ const SEAS=['Winter · plan and order seeds','Winter · plan and order seeds','Early spring · start seeds indoors','Early spring · harden off, sow peas','Planting month','Summer · water, weed, pick','Summer · water, weed, pick','Summer · harvest','Fall · harvest, sow turnips','Fall · first frost, clean up','Late fall · beds resting','Winter · beds resting'];
+ let h='<div class="section-h"><h2>'+fmtFull(t0)+'</h2><span class="season">'+SEAS[t0.getMonth()]+'</span></div>';
  h+='<div class="grid two">'
   +'<div class="card"><div class="muted mono">Last frost window</div><h3>'+(lf.now?'Now':'May 5–10 · in '+diffDays(lf.s,t0)+' days')+'</h3><div class="muted">Check the forecast before planting tender seedlings.</div></div>'
   +'<div class="card"><div class="muted mono">Next dated task</div><h3>'+(nextTask?esc(nextTask.t):'Nothing scheduled')+'</h3><div class="muted">'+(nextTask?fmtFull(pd(nextTask.d))+' · in '+diffDays(pd(nextTask.d),t0)+' days':'')+'</div></div>'
@@ -366,6 +460,9 @@ function renderToday(){
  h+='<div class="card good"><div class="muted mono">Thanksgiving '+ty+' · '+fmtD(tg)+'</div><h3>Turnip soufflé: sow Golden Globe Sep 6–10, '+ty+'</h3>'
   +'<p class="muted" style="margin-top:6px">About 55 days puts harvest around Nov 1–4. Frost sweetens them. Sow in rows 18–24" apart, 1/2" deep. '+(diffDays(ds.s,t0)>0?'Sowing is in '+diffDays(ds.s,t0)+' days; ':'The sowing window has started or passed; ')+'Thanksgiving is in '+diffDays(tg,t0)+' days.</p>'
   +'<p class="muted" style="margin:0">2026 recap: Brussels sprouts failed to worms. See the Brussels sprouts guide for the next try.</p></div>';
+ h+='<div class="card priv-only" id="wxCard">'+wxHTML()+'</div>';
+ const mo=MONTHLY[String(t0.getMonth())]||[];
+ if(mo.length)h+='<details class="guide"><summary><span><span class="t">This month in Zone 6a</span><br><span class="muted" style="font-size:.85rem">'+MONTHS[t0.getMonth()]+' checklist from your plan and the guides</span></span></summary><div class="gb"><ul class="mo" style="margin-top:10px">'+mo.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></details>';
  h+=strawCard(t0,sw);
  if(undated.length){h+='<div class="section-h"><h2>Needs your answer</h2></div><div class="card flag">'+undated.map(x=>taskRow(x,{})).join('')+'</div>'}
  if(overdue.length){h+='<details class="guide"><summary><span class="t">Past dates ('+overdue.length+')</span><span class="muted" style="font-size:.85rem">Mark done or skip</span></summary><div class="gb">'+overdue.map(x=>taskRow(x,{skip:true})).join('')+'</div></details>'}
@@ -377,6 +474,7 @@ function renderToday(){
  const moot=TASKS.filter(x=>x.moot);
  if(moot.length)h+='<p class="muted" style="font-size:.85rem">Hidden: '+moot.map(x=>esc(x.t)+' ('+esc(x.moot)+')').join('; ')+'</p>';
  view.innerHTML=h;
+ wxLoad();
  const f=$('#taskForm');f.addEventListener('submit',e=>{e.preventDefault();const t=$('#tf-t').value.trim();if(!t)return;state.custom.push({id:'c'+Date.now(),t:t,d:$('#tf-d').value||''});save();render()});
 }
 
@@ -385,7 +483,7 @@ function seedCard(s){
  const rows=[['Start indoors',s.ind?s.ind.map(winLabel).join(', '):'—'],['Sow outdoors',s.sow?s.sow.map(winLabel).join(', '):'—'],['Transplant',s.tr?s.tr.map(winLabel).join(', '):'—'],['Spacing',s.sp],['Depth',s.dp],['Germination',s.gm],['Harvest',s.dt]];
  return '<article class="card seed" data-seed="'+esc(s.id)+'">'
  +'<button class="seed-head" data-act="toggle-seed" data-id="'+esc(s.id)+'" aria-expanded="'+open+'"><span><span class="name">'+esc(s.p)+'</span> <span class="var">'+esc(s.v)+'</span></span>'
- +'<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+((inv.left==='Low'||inv.left==='Out')?'<span class="badge warn priv-only">'+esc(inv.left)+'</span>':'')+(s.hand?'<span class="badge hand">Your dates</span>':'')+'<span class="badge">'+esc(s.cat)+'</span></span></button>'
+ +'<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+((inv.left==='Low'||inv.left==='Out')?'<span class="badge warn priv-only">'+esc(inv.left)+'</span>':'')+(s.hand?'<span class="badge hand">Your dates</span>':'')+'<span class="badge" data-cat="'+esc(s.cat)+'">'+esc(s.cat)+'</span></span></button>'
  +'<div class="seed-meta">'+nextActionHTML(s)
  +'<span class="priv-only"><label class="sr" for="st-'+esc(s.id)+'">Stage</label><select id="st-'+esc(s.id)+'" data-act="stage" data-id="'+esc(s.id)+'" style="width:auto;min-height:34px">'+STAGES.map((x,i)=>'<option value="'+i+'"'+(i===stg?' selected':'')+'>'+x+'</option>').join('')+'</select></span></div>'
  +(open?'<div class="seed-body">'+'<div class="form priv-only" style="margin-bottom:10px"><div class="field"><label for="inv-'+esc(s.id)+'">Seed left</label><select id="inv-'+esc(s.id)+'" data-act="inv-left" data-id="'+esc(s.id)+'">'+['','Plenty','Some','Low','Out'].map(o=>'<option value="'+o+'"'+(inv.left===o?' selected':'')+'>'+(o||'Not checked')+'</option>').join('')+'</select></div><div class="field"><label for="invy-'+esc(s.id)+'">Packet year</label><input type="text" inputmode="numeric" maxlength="4" id="invy-'+esc(s.id)+'" data-act="inv-year" data-id="'+esc(s.id)+'" value="'+esc(inv.year||'')+'" placeholder="2026"></div></div>'+(oldSeed?'<p class="muted" style="font-size:.85rem">Seed from '+esc(inv.year)+' is '+(today0().getFullYear()-Number(inv.year))+' years old. Run a germination test on the Yard tab before relying on it.</p>':'')+'<div class="facts">'+rows.map(r=>'<div class="fact"><b>'+r[0]+'</b>'+esc(r[1])+'</div>').join('')+'</div><p>'+esc(s.n)+'</p>'
@@ -482,8 +580,29 @@ function cageBody(){
  +'<h3>Soil</h3><p>Mix 60% topsoil, 30% aged compost, 10% perlite or coarse sand. A foot deep takes about 32 cu ft. The full 22.5" takes about 60 cu ft. Top up 1–2" of compost each spring.</p>'
  +'<h3>Planned door</h3><p>Hinged 2×4 frame with a diagonal brace, covered in the same wire, on 2–3 heavy-duty hinges, with a hook-and-eye latch.</p>'}
 
+function libChips(){return '<div class="subnav">'+[['guides','Guides'],['plants','Native plants'],['pests','Pests'],['help','Local help']].map(x=>'<button class="chip" data-act="libv" data-id="'+x[0]+'" aria-pressed="'+(libView===x[0])+'">'+x[1]+'</button>').join('')+'</div>'}
+function srcLinks(arr){return '<p class="src">Source: '+arr.map(s=>'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>').join('; ')+'</p>'}
+function plantList(){const q=libQ.toLowerCase();const L=PLANTS.filter(p=>!q||(p.n+' '+p.sci+' '+p.c+' '+p.s+' '+p.note).toLowerCase().indexOf(q)>=0);
+ return '<p class="muted" style="font-size:.85rem">'+L.length+' shown</p>'+L.map(p=>'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><span class="name" style="font-family:var(--font-display);font-size:1.05rem">'+esc(p.n)+'</span> <i class="muted" style="font-size:.85rem">'+esc(p.sci)+'</i></div><span class="badge">'+esc(p.t)+'</span></div>'
+  +'<div class="lib-meta"><span class="badge">Blooms: '+esc(p.s)+'</span><span class="badge">'+esc(p.c)+'</span><span class="badge">Up to '+esc(p.ht)+' ft</span><span class="badge">Water: '+esc(p.w)+'</span></div><p style="margin:0">'+esc(p.note)+'</p></div>').join('')}
+function renderLibrary(){
+ let h='<div class="section-h"><h2>Northeast library</h2></div>'+libChips();
+ if(libView==='plants'){
+  h+='<p class="muted" style="font-size:.9rem">Native plants that feed pollinators in the Northeast. All are perennials. Heights and water needs are from the Xerces list; bloom seasons are approximate.</p><div class="field" style="margin-bottom:10px"><label for="lq">Search</label><input type="search" id="lq" value="'+esc(libQ)+'" placeholder="aster, shade, yellow, monarch…"></div><div id="libList">'+plantList()+'</div>'+srcLinks(PLANT_SRC);
+ }else if(libView==='pests'){
+  h+='<p class="muted" style="font-size:.9rem">Common New England garden pests and one disease, matched to what you grow. Photos are on each source page.</p>'
+   +PESTS.map(p=>'<details class="guide" id="'+esc(p.id)+'"><summary><span><span class="t">'+esc(p.n)+'</span><br><span class="muted" style="font-size:.85rem">'+esc(p.crops)+'</span></span></summary><div class="gb">'+(p.mine?'<p style="margin-top:10px"><b>'+esc(p.mine)+'</b></p>':'')
+   +'<h3>How to spot it</h3><ul>'+p.look.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>When</h3><p>'+esc(p.when)+'</p><h3>What to do</h3><ul>'+p.fix.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+srcLinks(p.src)+'</div></details>').join('');
+ }else{
+  h+='<p class="muted" style="font-size:.9rem">Places to get answers, soil tests and seed near Amesbury. Recheck prices and hours before you go.</p>'
+   +HELP.map(r=>'<div class="card"><h3>'+(r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>':esc(r.n))+'</h3><p style="margin:6px 0 0">'+esc(r.d)+'</p></div>').join('');
+ }
+ view.innerHTML=h;
+ const q=$('#lq');if(q)q.addEventListener('input',e=>{libQ=e.target.value;$('#libList').innerHTML=plantList()});
+}
 function renderGuides(){
- let h='<div class="section-h"><h2>Guides</h2><span class="muted" style="font-size:.85rem">'+(state.pub?'Showing public-ready pages only':'Tagged public-ready or private')+'</span></div>';
+ if(libView!=='guides'){renderLibrary();return}
+ let h='<div class="section-h"><h2>Guides</h2><span class="muted" style="font-size:.85rem">'+(state.pub?'Showing public-ready pages only':'Tagged public-ready or private')+'</span></div>'+libChips();
  GUIDES.filter(g=>!(state.pub&&g.vis==='priv')).forEach(g=>{
   const body=g.b==='__CAGE__'?cageBody():g.b;
   h+='<details class="guide" id="'+g.id+'"><summary><span><span class="t">'+esc(g.t)+'</span><br><span class="muted" style="font-size:.85rem">'+esc(g.s)+'</span></span><span class="badge '+(g.vis==='pub'?'pub':'priv')+'">'+(g.vis==='pub'?'Public-ready':'Private')+'</span></summary><div class="gb">'+(g.vis==='pub'?'<p class="noprint" style="margin:10px 0 0"><button class="btn small" data-act="share-guide" data-id="'+g.id+'">Share this guide</button></p>':'')+body+'</div></details>'});
@@ -520,9 +639,17 @@ function tempChart(list){
 function renderYard(){
  const y0=today0().getFullYear();
  const beds=BEDS;
- let h='<div class="section-h"><h2>Beds</h2></div>';
+ let h='<div class="section-h"><h2>Garden map</h2><span class="muted" style="font-size:.85rem">Sketch, not to scale. Tap a bed.</span></div>';
+ const last=b=>{const r=state.bedlog.filter(e=>e.bed===b).sort((a,c)=>Number(c.year)-Number(a.year))[0];return r?r.year+': '+r.crop:'Nothing recorded'};
+ const bedG=(b,shape,tx,ty)=>'<g class="bedr" tabindex="0" role="button" data-act="map-bed" data-id="'+b+'" aria-label="'+esc(nm(b))+'">'+shape+'<text x="'+tx+'" y="'+ty+'" text-anchor="middle" class="mt">'+esc(nm(b))+'</text><text x="'+tx+'" y="'+(ty+22)+'" text-anchor="middle" class="ms">'+esc(last(b))+'</text></g>';
+ h+='<div class="card map"><svg viewBox="0 0 640 260" role="img" aria-label="Sketch of the garden beds"><style>.mt{font:600 19px var(--font-body);fill:var(--ink)}.ms{font:15px var(--font-body);fill:var(--muted)}.bf{fill:var(--wash);stroke:var(--accent);stroke-width:2}.wall{fill:none;stroke:var(--muted);stroke-width:6;stroke-dasharray:10 6}.sb{fill:color-mix(in srgb,#C2557A 18%,transparent);stroke:#C2557A;stroke-width:1.5}</style>'
+  +bedG('b1','<rect class="bf" x="20" y="20" width="250" height="110" rx="6"/>',145,70)
+  +bedG('b2','<rect class="bf" x="300" y="20" width="250" height="110" rx="6"/>',425,70)
+  +bedG('b3','<ellipse class="bf" cx="145" cy="190" rx="120" ry="40"/>',145,186)
+  +'<path class="wall" d="M300 235 H620"/><rect class="sb" x="300" y="200" width="320" height="26" rx="13"/><text x="460" y="218" text-anchor="middle" class="ms">Strawberry strip along the rock wall</text></svg></div>';
+ h+='<div class="section-h"><h2>Beds</h2></div>';
  h+='<div class="grid two">'+beds.map(b=>{const rows=state.bedlog.filter(e=>e.bed===b).sort((a,c)=>Number(c.year)-Number(a.year));
-  return '<div class="card"><div class="field"><label for="bn-'+b+'">Bed name</label><input type="text" id="bn-'+b+'" data-act="bed-name" data-id="'+b+'" data-def="'+esc(DEFNAME[b])+'" value="'+esc(nm(b))+'" maxlength="40"></div>'
+  return '<div class="card" id="bed-'+b+'"><div class="field"><label for="bn-'+b+'">Bed name</label><input type="text" id="bn-'+b+'" data-act="bed-name" data-id="'+b+'" data-def="'+esc(DEFNAME[b])+'" value="'+esc(nm(b))+'" maxlength="40"></div>'
   +'<div class="field" style="margin-top:6px"><label for="bd-'+b+'">Description</label><input type="text" id="bd-'+b+'" data-act="bed-note" data-id="'+b+'" value="'+esc((state.bedNotes||{})[b]||'')+'" maxlength="120" placeholder="Size, cage height, where it sits"></div>'
   +(rows.length?rows.map(e=>'<div class="entry"><div><b>'+esc(e.year)+'</b> '+esc(e.crop)+' <span class="badge">'+esc(famOf(e.crop))+'</span>'+(e.note?'<div class="muted" style="font-size:.85rem">'+esc(e.note)+'</div>':'')+photoBar('bedlog',e)+'</div>'+delBtn('bedlog',e)+'</div>').join(''):'<p class="muted" style="margin:8px 0 0">Nothing recorded yet.</p>')+'</div>'}).join('')+'</div>';
  const warn=bedWarnings();
@@ -663,9 +790,12 @@ function renderWater(){
 }
 
 /* ---------- Events ---------- */
+function applyTheme(t){const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);const b=document.getElementById('themeBtn');if(b)b.textContent=t==='auto'?'Auto':t==='dark'?'Dark':'Light'}
+(function(){let t='light';try{t=localStorage.getItem('garden-theme')||'light'}catch(e){}applyTheme(t)})();
 function applyPub(){document.body.classList.toggle('pub-mode',!!state.pub)}
 document.addEventListener('click',function(e){
  const nb=e.target.closest('.nav button');if(nb){tab=nb.dataset.tab;location.hash=tab;render();window.scrollTo(0,0);return}
+ if(e.target.closest('#themeBtn')){const o=['light','dark','auto'];let t='light';try{t=localStorage.getItem('garden-theme')||'light'}catch(x){}t=o[(o.indexOf(t)+1)%3];try{localStorage.setItem('garden-theme',t)}catch(x){}applyTheme(t);return}
  if(e.target.closest('#printBtn')){try{window.print()}catch(x){warn('Printing is not available here. Use your browser menu.')}return}
  if(e.target.closest('#authBtn')){if(!FB)return;(signedIn?FB.signOut():FB.signIn()).catch(()=>warn('Sign-in did not finish. Try again.'));return}
  if(e.target.closest('#pubToggle')){state.pub=!state.pub;save();render();return}
@@ -673,6 +803,8 @@ document.addEventListener('click',function(e){
  if(act!=='rm-photo')phArm='';if(act!=='del-rec')delArm='';
  if(act==='toggle-seed'){const k=String(id);if(openSeeds.has(k))openSeeds.delete(k);else openSeeds.add(k);const card=el.closest('.seed');const s=ALL.find(x=>String(x.id)===k);card.outerHTML=seedCard(s);const nc=$('[data-seed="'+k+'"] .seed-head');if(nc)nc.focus()}
  else if(act==='cat'){seedFilter=id;renderSeeds()}
+ else if(act==='libv'){libView=id;renderGuides();window.scrollTo(0,0)}
+ else if(act==='map-bed'){const c=document.getElementById('bed-'+id);if(c){c.scrollIntoView({block:'center'});c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),1600)}}
  else if(act==='share-guide'){const g=GUIDES.find(x=>x.id===id);if(!g)return;const url=location.origin+location.pathname+'#guides/'+id;
   if(navigator.share){navigator.share({title:g.t,text:g.s,url:url}).catch(()=>{})}
   else{try{navigator.clipboard.writeText(url).then(()=>setStatus('Link copied'),()=>warn('Copy this link: '+url))}catch(x){warn('Copy this link: '+url)}}}
@@ -698,6 +830,7 @@ document.addEventListener('click',function(e){
  else if(act==='backup'){const txt=JSON.stringify(state,null,1);const box=$('#backupBox');box.value=txt;box.hidden=false;box.select();
   try{navigator.clipboard.writeText(txt).then(()=>setStatus('Backup copied'),()=>setStatus('Select the text to copy'))}catch(x){setStatus('Select the text to copy')}}
 });
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.bedr')){e.preventDefault();e.target.closest('.bedr').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('change',async function(e){
  const el=e.target;
  if(el.matches('input[data-act="add-photo"]')){const k=el.dataset.k,id=el.dataset.id;if(!assets||!el.files||!el.files.length)return;el.disabled=true;

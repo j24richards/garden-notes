@@ -2,7 +2,7 @@
 // Site files: fetched fresh first, saved copy if offline or slow (4 s).
 // Firebase library files from gstatic: saved copy first (they never change for a version).
 // Your saved data talks to Google's servers directly and is never cached here.
-var CACHE = 'garden-shell-v1';
+var CACHE = 'garden-shell-v2';
 var FILES = ['./', 'index.html', 'data.js', 'fb.js', 'firebase-config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
