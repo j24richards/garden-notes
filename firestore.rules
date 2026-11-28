@@ -1,0 +1,16 @@
+rules_version = '2';
+// One shared garden (gardens/main). Only the emails listed below can read or change it.
+// To add family, add their Google email to the list, e.g. ['j24richards@gmail.com','them@gmail.com'],
+// then paste this into Firebase console > Firestore Database > Rules and Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isFamily() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['j24richards@gmail.com'];
+    }
+    match /gardens/{garden} {
+      allow read, write: if isFamily();
+    }
+  }
+}

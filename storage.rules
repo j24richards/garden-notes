@@ -1,0 +1,18 @@
+rules_version = '2';
+// Photos for the shared garden. Only the emails listed below can view, upload or delete.
+// Keep this list the same as firestore.rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isFamily() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['j24richards@gmail.com'];
+    }
+    match /gardens/{garden}/photos/{file} {
+      allow read, delete: if isFamily();
+      allow create: if isFamily()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

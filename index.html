@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Notes</title>
+<meta name="description" content="A garden journal and planner for Amesbury, MA (Zone 6a): seeds, reminders, beds, water and how-to guides.">
+<meta name="theme-color" content="#6B4423">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garden">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://j24richards.github.io/garden-notes/">
+<meta property="og:title" content="Garden Notes">
+<meta property="og:description" content="Seeds, reminders, raised beds, rain barrels and how-to guides for a Zone 6a garden.">
+<meta property="og:image" content="https://j24richards.github.io/garden-notes/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garden Notes">
+<meta name="twitter:description" content="Seeds, reminders, raised beds, rain barrels and how-to guides for a Zone 6a garden.">
+<meta name="twitter:image" content="https://j24richards.github.io/garden-notes/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: leather-bound journal spine (nav) beside a cool paper page; cards for work, serif only for headings. */
+:root{
+  --bg:#EDF0E8; --surface:#FAFBF7; --ink:#1D2A22; --muted:#5B6A60; --line:#D3D9CC;
+  --accent:#6B4423; --accent-ink:#FFFFFF; --moss:#3F6B3A; --warn:#A5471B; --info:#2D5F7A; --wash:#E3E9DB;
+  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131A15; --surface:#1B241E; --ink:#E6EBE3; --muted:#9AA89D; --line:#2D3830;
+    --accent:#D1A06B; --accent-ink:#1B1409; --moss:#8DBB84; --warn:#E08A5A; --info:#7FB4CF; --wash:#232E26;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131A15; --surface:#1B241E; --ink:#E6EBE3; --muted:#9AA89D; --line:#2D3830;
+  --accent:#D1A06B; --accent-ink:#1B1409; --moss:#8DBB84; --warn:#E08A5A; --info:#7FB4CF; --wash:#232E26;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;padding-bottom:84px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:1.5rem}
+h3{font-size:1.1rem}
+p{margin:0 0 .6em}
+a{color:var(--info)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between;padding:20px 16px 8px;max-width:880px;margin:0 auto}
+.brand h1{font-size:1.9rem;line-height:1.1}
+.brand .sub{color:var(--muted);font-size:.9rem}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status{font-size:.78rem;color:var(--muted);font-family:var(--font-mono)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:.9rem;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{padding:4px 10px;min-height:32px;font-size:.82rem}
+.btn.ghost{background:transparent}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.phw{position:relative;display:block}
+.phw img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--wash)}
+.phw .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}
+.phw .x.arm{width:auto;padding:0 10px;background:var(--warn);color:#fff;border-color:var(--warn);font-size:.8rem;font-weight:600}
+.phbtn{position:relative;display:inline-flex;align-items:center;margin:6px 6px 0 0;overflow:hidden}
+.phbtn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.vh{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+input[type=file]{width:100%;font-size:.85rem}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.flag{border-left:4px solid var(--warn)}
+.card.good{border-left:4px solid var(--moss)}
+.grid{display:grid;gap:12px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.muted{color:var(--muted)}
+.mono{font-family:var(--font-mono);font-size:.82rem}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 8px}
+.section-h h2{font-size:1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--surface)}
+.badge{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.74rem;font-weight:600;background:var(--wash);color:var(--ink);border:1px solid var(--line)}
+.badge.hand{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.badge.warn{background:var(--warn);color:#fff;border-color:var(--warn)}
+.badge.priv{background:transparent;color:var(--muted)}
+.badge.pub{background:var(--moss);color:var(--surface);border-color:var(--moss)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--accent);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.nav button{background:transparent;border:0;color:var(--accent-ink);opacity:.72;padding:8px 4px;border-radius:8px;font-weight:600;font-size:.78rem;cursor:pointer;flex:1;min-height:44px}
+.nav button[aria-current="page"]{opacity:1;background:rgba(255,255,255,.18)}
+@media (min-width:900px){
+  body{padding-bottom:24px;padding-left:132px}
+  .nav{top:0;right:auto;bottom:0;width:116px;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 8px}
+  .nav button{flex:none;text-align:left;padding:10px 12px;font-size:.92rem}
+}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:.78rem;color:var(--muted);font-weight:600}
+input[type=text],input[type=date],input[type=search],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;width:100%}
+textarea{min-height:64px;resize:vertical}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.form .wide{grid-column:1/-1}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.task .when{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.task .body{flex:1;min-width:0}
+.task .acts{display:flex;gap:6px;flex-wrap:wrap}
+.task.done .title{text-decoration:line-through;color:var(--muted)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--moss);margin-top:2px;flex:none}
+.seed{padding:0;overflow:hidden}
+.seed-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 14px;cursor:pointer;width:100%;text-align:left;background:none;border:0}
+.seed-head .name{font-family:var(--font-display);font-size:1.08rem}
+.seed-head .var{color:var(--muted);font-size:.9rem}
+.seed-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 14px 12px}
+.next{font-size:.82rem;font-family:var(--font-mono)}
+.next.now{color:var(--moss);font-weight:600}
+.seed-body{border-top:1px solid var(--line);padding:12px 14px;background:var(--wash)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.fact b{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+.bar{height:8px;border-radius:999px;background:var(--wash);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--moss)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h2{text-align:center;flex:1}
+.entry{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0}
+.entry .r{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.frost{background:var(--info);color:#fff;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-weight:600;font-size:.9rem}
+details.guide{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.guide>summary{cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;list-style:none}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary .t{font-family:var(--font-display);font-size:1.1rem}
+details.guide .gb{padding:0 16px 14px;border-top:1px solid var(--line)}
+.gb h3{margin:14px 0 6px;font-size:1rem}
+.gb ul,.gb ol{margin:0 0 .6em;padding-left:1.2em}
+.gb li{margin-bottom:3px}
+.gb label.chk{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.tbl{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pub-mode .priv-only{display:none !important}
+.backup{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.tg{stroke:var(--line);stroke-width:1}.tt{fill:var(--muted);font-size:11px;font-family:var(--font-mono)}.to{stroke:var(--muted);stroke-dasharray:5 4}.tof{fill:var(--muted)}.ti{stroke:var(--moss)}.tif{fill:var(--moss)}
+.wr{fill:var(--info)}.ww{fill:var(--moss)}
+.big{font-family:var(--font-display);font-size:1.6rem;line-height:1.2}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{
+  body{background:#fff !important;color:#000 !important;padding:0 !important;font-size:12pt}
+  .nav,.tools,form,button,.chips,.backup,input[type=file],.noprint{display:none !important}
+  .card,details.guide{break-inside:avoid;border:1px solid #888 !important;background:#fff !important}
+  .seed-body,.fact{background:#fff !important}
+  .top{padding-top:0}
+  a{color:#000}
+}
+.print-only{display:none}
+@media print{.print-only{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Garden Notes</h1>
+    <div class="sub">Amesbury, MA · Zone 6a · last frost about May 5–10 · first fall frost about Oct 5–10</div>
+  </div>
+  <div class="tools">
+    <span class="status" id="saveStatus" aria-live="polite">Loading…</span>
+    <button class="btn small" id="installBtn" hidden>Install app</button>
+    <button class="btn small" id="printBtn" title="Print this tab for your journal">Print</button>
+    <button class="btn small" id="authBtn" hidden>Sign in</button>
+    <button class="btn small" id="pubToggle" aria-pressed="false" title="Hides personal pages and notes, shows only what could go public">Public preview</button>
+  </div>
+</header>
+<main class="wrap" id="view" tabindex="-1"></main>
+<nav class="nav" aria-label="Sections">
+  <button data-tab="today" class="priv-only">Today</button>
+  <button data-tab="seeds">Seeds</button>
+  <button data-tab="calendar">Calendar</button>
+  <button data-tab="log" class="priv-only">Log</button>
+  <button data-tab="yard" class="priv-only">Yard</button>
+  <button data-tab="water" class="priv-only">Water</button>
+  <button data-tab="guides">Guides</button>
+</nav>
+
+<script src="data.js"></script>
+<script>window.__fb=new Promise(function(r){window.__fbResolve=r});</script>
+<script type="module" src="fb.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- Data ---------- */
+const STAGES=['Not started','Seeds ready','Started indoors','Hardening off','Sown / planted','Germinated','Growing','Harvesting','Done'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TABS=['today','seeds','calendar','log','yard','water','guides'];
+const LOG_KINDS=['Sowed','Transplanted','Harvested','Problem','Observation','Weather','Lesson'];
+
+const ALL=SEEDS.concat(EXTRAS);
+
+/* ---------- State ---------- */
+function BED26(){return[{id:'b-t26',bed:'b1',year:'2026',crop:'Tomato',note:'Beefsteak, a hybrid and Brandywine. None grew. Cow manure added after (fall 2026).'},{id:'b-p26',bed:'b2',year:'2026',crop:'Sweet pepper',note:'Did okay.'}]}
+function BS26(){return{id:'b-bs26',bed:'b3',year:'2026',crop:'Brussels sprouts',note:'Eaten by green worms. Entered from your notes.'}}
+function defaults(){return{v:1,stages:{},notes:{},done:{},custom:[],log:[
+ {id:'l1',date:'2026-10-07',kind:'Transplanted',plant:'Strawberries',text:'Planted Oct 6–7: 4 Cabot and 10 Evie-2 along the rock wall. Crowns at soil level in compost-amended soil.'},
+ {id:'l2',date:'2026-11-14',kind:'Problem',plant:'25',text:'Brussels sprouts eaten by green worms. Plants stayed about 1.5 ft tall, no sprouts for Thanksgiving 2026. Logged from your notes; the exact date was not recorded.'}
+],checks:{},pub:false,straw:{},bedNames:{b1:'Bed 1',b2:'Bed 2',b3:'Oval metal bed'},bedNotes:{b1:'4×8 ft charred wood bed with a wire cage.',b2:'4×8 ft charred wood bed with a wire cage.',b3:'Oval metal bed, about 6 ft long, 2–2.5 ft wide, 2 ft tall.'},bedlog:[BS26()].concat(BED26()),mig:{bs26:true,bed26:true},patches:[],temps:[],seedlog:[],archive:{},water:{area:97,target:1,barrels:2,gal:60,roof:''},waterlog:[],harvest:[],soiltemp:[],inv:{e5:{left:'',year:'2024'},e10:{left:'',year:'2023'}}}}
+let state=defaults();
+let rollArm=false, phArm='', delArm='', dl=null;
+let tab='today', calYM=null, seedFilter='All', seedSort='plan', seedQ='', openSeeds=new Set(), logFilter='All';
+
+function mergeState(s){const d=defaults();if(!s||typeof s!=='object')return d;
+ for(const k of Object.keys(d)){if(s[k]!==undefined)d[k]=s[k]}
+ const m=(s.mig&&typeof s.mig==='object')?s.mig:{};d.mig=Object.assign({},m);
+ if(!m.bs26){d.mig.bs26=true;if(!Array.isArray(d.bedlog))d.bedlog=[];if(!d.bedlog.some(e=>e&&e.id==='b-bs26'))d.bedlog.push(BS26())}
+ if(!m.bed26){d.mig.bed26=true;if(!Array.isArray(d.bedlog))d.bedlog=[];BED26().forEach(r=>{if(!d.bedlog.some(e=>e&&e.id===r.id))d.bedlog.push(r)})}
+ if(!d.bedNotes||typeof d.bedNotes!=='object')d.bedNotes={};if(!d.bedNames||typeof d.bedNames!=='object')d.bedNames={};
+ return d}
+
+/* ---------- Persistence ---------- */
+let ref=null, saving=Promise.resolve(), timer=null;
+const LS='garden-notes-v1';
+let sticky='',stickyT=null,assets=null;
+function setStatus(t){const e=document.getElementById('saveStatus');if(e)e.textContent=sticky||t}
+function warn(t){sticky=t;setStatus(t);clearTimeout(stickyT);stickyT=setTimeout(()=>{sticky='';setStatus(ref?'Saved to your account':'Saved on this device')},8000)}
+function shrink(file){return new Promise(res=>{
+ if(!file||!/^image\//.test(file.type||'')){res(null);return}
+ let u;try{u=URL.createObjectURL(file)}catch(e){res(file);return}
+ const im=new Image();
+ im.onload=()=>{try{const M=1600,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},'image/jpeg',0.85)}catch(e){URL.revokeObjectURL(u);res(file)}};
+ im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
+async function uploadFiles(files){const ids=[];let failed=0;const arr=Array.from(files||[]).slice(0,6);
+ for(let i=0;i<arr.length;i++){setStatus('Uploading photo '+(i+1)+' of '+arr.length+'…');
+  try{const b=await shrink(arr[i]);if(!b){failed++;continue}const r=await withTimeout(assets.upload(b),60000);if(r&&r.id)ids.push(String(r.id));else failed++}catch(e){failed++}}
+ return{ids,failed,extra:Math.max(0,(files?files.length:0)-6)}}
+function photoNote(r){if(r.failed)warn(r.failed+' photo'+(r.failed>1?'s':'')+' did not upload. Try again.');else if(r.extra)warn('Up to 6 photos at a time. '+r.extra+' skipped.')}
+function photoBar(k,e){const ph=Array.isArray(e.photos)?e.photos:[];let h='';
+ if(ph.length)h+='<div class="ph">'+ph.map(p=>{const u=esc(/^https:\/\//.test(p)?p:'/_blob/'+encodeURIComponent(p));return '<span class="phw"><a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Photo for this entry" loading="lazy"></a>'+(phArm===k+'|'+e.id+'|'+p?'<button class="x arm" data-act="rm-photo" data-k="'+k+'" data-id="'+esc(e.id)+'" data-ph="'+esc(p)+'">Delete</button>':'<button class="x" data-act="rm-photo" data-k="'+k+'" data-id="'+esc(e.id)+'" data-ph="'+esc(p)+'" aria-label="Delete this photo">×</button>')+'</span>'}).join('')+'</div>';
+ if(assets)h+='<label class="btn small ghost phbtn">Add photo<input class="vh" type="file" accept="image/*" multiple data-act="add-photo" data-k="'+k+'" data-id="'+esc(e.id)+'"></label>';
+ return h}
+function purge(ids){if(!assets||!ids)return;ids.forEach(p=>{try{Promise.resolve(assets.delete(p)).catch(()=>{})}catch(x){}})}
+function delBtn(k,e){const n=Array.isArray(e.photos)?e.photos.length:0;const armed=delArm===k+'|'+e.id;
+ return '<button class="btn small '+(armed?'primary':'ghost')+'" data-act="del-rec" data-k="'+k+'" data-id="'+esc(e.id)+'">'+(armed?'Tap again: delete entry and '+n+' photo'+(n>1?'s':''):'Delete')+'</button>'}
+function photoField(id){return assets?'<div class="field wide"><label for="'+id+'">Photos (optional, up to 6)</label><input type="file" id="'+id+'" accept="image/*" multiple></div>':''}
+function localLoad(){try{const r=localStorage.getItem(LS);return r?JSON.parse(r):null}catch(e){return null}}
+function localSave(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function save(){localSave();clearTimeout(timer);timer=setTimeout(flush,600)}
+function flush(){
+ timer=null;
+ if(!ref){setStatus('Saved on this device');return}
+ setStatus('Saving…');
+ saving=saving.then(()=>ref.set(JSON.parse(JSON.stringify(state)))).then(()=>setStatus('Saved to your account'),()=>setStatus('Saved on this device only'))
+}
+function withTimeout(p,ms){return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])}
+let FB=null,signedIn=null;
+function renderAuth(){const b=document.getElementById('authBtn');if(!b)return;if(!FB){b.hidden=true;return}b.hidden=false;b.textContent=signedIn?'Sign out':'Sign in';b.title=signedIn?('Signed in as '+signedIn.email):'Sign in with Google to save to your account'}
+let pendingRemote=null;
+function editing(){const a=document.activeElement;return !!(a&&view.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+function applyRemote(nd){state=nd;localSave();applyPub();render();setStatus('Updated from another device')}
+function onRemote(d){if(!d||timer)return;const nd=mergeState(d);if(JSON.stringify(nd)===JSON.stringify(state))return;if(editing()){pendingRemote=nd;return}pendingRemote=null;applyRemote(nd)}
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(pendingRemote&&!editing()&&!timer){const nd=pendingRemote;pendingRemote=null;applyRemote(nd)}},400)});
+async function initRemote(){
+ try{
+  FB=await withTimeout(window.__fb,15000);
+  if(!FB){setStatus('Saved on this device');return}
+  renderAuth();
+  FB.onUser(async u=>{
+   signedIn=u;ref=null;
+   assets=(u&&FB.photos)?{upload:b=>FB.upload(b),delete:x=>FB.del(x)}:null;
+   renderAuth();
+   if(!u){setStatus('Signed out · saved on this device');render();return}
+   setStatus('Loading your account…');
+   const r=await withTimeout(FB.load(),15000);
+   if(!r||!r.ok){setStatus('Could not reach your account · saved on this device');render();return}
+   if(r.data){state=mergeState(r.data);localSave();applyPub()}
+   ref={set:v=>FB.save(v)};
+   if(FB.watch)FB.watch(onRemote);
+   render();
+   if(r.data)setStatus('Saved to your account');else if(JSON.stringify(state)!==JSON.stringify(defaults()))flush();else setStatus('Saved to your account');
+  });
+ }catch(e){setStatus('Saved on this device')}
+}
+
+/* ---------- Helpers ---------- */
+const $=(s,r)=> (r||document).querySelector(s);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today0(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function pd(s){const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function md(s,y){const a=s.split('-').map(Number);return new Date(y,a[0]-1,a[1])}
+function fmtMD(s){const a=s.split('-').map(Number);return MS[a[0]-1]+' '+a[1]}
+function fmtD(d){return MS[d.getMonth()]+' '+d.getDate()}
+function fmtFull(d){return MS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+function winLabel(w){return fmtMD(w[0])+' – '+fmtMD(w[1])}
+function diffDays(a,b){return Math.round((a-b)/864e5)}
+function nextOcc(w){const t=today0();let y=t.getFullYear();let s=md(w[0],y),e=md(w[1],y);if(e<t){y++;s=md(w[0],y);e=md(w[1],y)}return{s:s,e:e,now:s<=t&&t<=e}}
+function nextAction(seed){
+ const kinds=[['ind','Start indoors'],['sow','Sow outdoors'],['tr','Transplant']];let best=null;
+ for(const k of kinds){(seed[k[0]]||[]).forEach(w=>{const o=nextOcc(w);const key=o.now?-1e9:o.s.getTime();if(!best||key<best.key)best={key:key,label:k[1],w:w,o:o}})}
+ return best}
+function nextActionHTML(seed){const b=nextAction(seed);if(!b)return '';
+ if(b.o.now)return '<span class="next now">Now: '+b.label+' · '+winLabel(b.w)+'</span>';
+ const n=diffDays(b.o.s,today0());return '<span class="next">'+b.label+' · '+winLabel(b.w)+' · in '+n+' d</span>'}
+function seedName(id){const s=ALL.find(x=>String(x.id)===String(id));return s?s.p+' · '+s.v:String(id)}
+
+/* ---------- Views ---------- */
+const view=$('#view');
+function render(){
+ document.body.classList.toggle('pub-mode',!!state.pub);
+ if(state.pub&&(tab==='today'||tab==='log'||tab==='yard'||tab==='water'))tab='guides';
+ document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const pt=$('#pubToggle');pt.setAttribute('aria-pressed',state.pub?'true':'false');pt.textContent=state.pub?'Public preview: on':'Public preview';
+ if(tab==='today')renderToday();else if(tab==='seeds')renderSeeds();else if(tab==='calendar')renderCal();else if(tab==='log')renderLog();else if(tab==='yard')renderYard();else if(tab==='water')renderWater();else renderGuides();
+}
+function taskState(id){return state.done[id]||''}
+function taskRow(t,opts){
+ const st=taskState(t.id);const dt=t.d?pd(t.d):null;
+ return '<div class="task'+(st?' done':'')+'" data-task="'+esc(t.id)+'">'
+  +'<input type="checkbox" aria-label="Mark done" data-act="toggle-task" data-id="'+esc(t.id)+'"'+(st==='done'?' checked':'')+'>'
+  +'<div class="body"><div class="title">'+esc(t.t)+'</div>'
+  +(t.a?'<span class="badge">'+esc(t.a)+'</span> ':'')
+  +(t.note?'<div class="muted" style="font-size:.85rem">'+esc(t.note)+'</div>':'')
+  +'</div>'
+  +'<div style="text-align:right"><div class="when">'+(dt?fmtFull(dt):'')+'</div>'
+  +(opts&&opts.skip&&!st?'<button class="btn small ghost" data-act="skip-task" data-id="'+esc(t.id)+'">Skip</button>':'')
+  +(t.custom?'<button class="btn small ghost" data-act="del-task" data-id="'+esc(t.id)+'">Delete</button>':'')
+  +'</div></div>'}
+
+function strawCard(t0,sw){
+ const m=t0.getMonth();if(!(m>=9||m<=4))return '';
+ let body,btn;
+ if(sw.on){body='Straw went on '+esc(sw.on)+'. Pull it back around May 5–10.';btn='<button class="btn small ghost" data-act="straw-undo">Undo</button>'}
+ else if(sw.freeze){body='Hard freeze logged '+esc(sw.freeze)+'. Cover the crowns with loose straw now.';btn='<button class="btn small primary" data-act="straw-on">Straw is on</button> <button class="btn small ghost" data-act="straw-undo">Undo</button>'}
+ else{body='Cover the strawberries after the first hard freeze (28°F or lower). If none by early December, cover anyway.';btn='<button class="btn small primary" data-act="straw-freeze">Hard freeze happened</button>'}
+ return '<div class="card flag"><div class="muted mono">Strawberries along the rock wall</div><p style="margin:6px 0">'+body+'</p>'+btn+'</div>'}
+function renderToday(){
+ const t0=today0();
+ const all=TASKS.concat(QUESTIONS.map(q=>({id:q.id,t:q.t,note:q.n,a:'Question'})),state.custom.map(c=>Object.assign({custom:true,a:'Mine'},c)));
+ const sw=state.straw||{};
+ const open=all.filter(x=>!taskState(x.id)&&!x.moot&&!(x.id==='t10'&&sw.freeze)&&!(x.id==='q1'&&sw.on));
+ const overdue=open.filter(x=>x.d&&pd(x.d)<t0).sort((a,b)=>a.d<b.d?-1:1);
+ const upcoming=open.filter(x=>x.d&&pd(x.d)>=t0).sort((a,b)=>a.d<b.d?-1:1);
+ const undated=open.filter(x=>!x.d);
+ const nextTask=upcoming[0];
+ const lf=nextOcc(['05-05','05-10']);
+ const thx=y=>{const f=new Date(y,10,1);return new Date(y,10,1+((4-f.getDay()+7)%7)+21)};
+ let ty=t0.getFullYear();if(t0>thx(ty))ty++;
+ const tg=thx(ty);const ds={s:new Date(ty,8,6)};
+ let h='<div class="section-h"><h2>'+fmtFull(t0)+'</h2></div>';
+ h+='<div class="grid two">'
+  +'<div class="card"><div class="muted mono">Last frost window</div><h3>'+(lf.now?'Now':'May 5–10 · in '+diffDays(lf.s,t0)+' days')+'</h3><div class="muted">Check the forecast before planting tender seedlings.</div></div>'
+  +'<div class="card"><div class="muted mono">Next dated task</div><h3>'+(nextTask?esc(nextTask.t):'Nothing scheduled')+'</h3><div class="muted">'+(nextTask?fmtFull(pd(nextTask.d))+' · in '+diffDays(pd(nextTask.d),t0)+' days':'')+'</div></div>'
+  +'</div>';
+ h+='<div class="card good"><div class="muted mono">Thanksgiving '+ty+' · '+fmtD(tg)+'</div><h3>Turnip soufflé: sow Golden Globe Sep 6–10, '+ty+'</h3>'
+  +'<p class="muted" style="margin-top:6px">About 55 days puts harvest around Nov 1–4. Frost sweetens them. Sow in rows 18–24" apart, 1/2" deep. '+(diffDays(ds.s,t0)>0?'Sowing is in '+diffDays(ds.s,t0)+' days; ':'The sowing window has started or passed; ')+'Thanksgiving is in '+diffDays(tg,t0)+' days.</p>'
+  +'<p class="muted" style="margin:0">2026 recap: Brussels sprouts failed to worms. See the Brussels sprouts guide for the next try.</p></div>';
+ h+=strawCard(t0,sw);
+ if(undated.length){h+='<div class="section-h"><h2>Needs your answer</h2></div><div class="card flag">'+undated.map(x=>taskRow(x,{})).join('')+'</div>'}
+ if(overdue.length){h+='<details class="guide"><summary><span class="t">Past dates ('+overdue.length+')</span><span class="muted" style="font-size:.85rem">Mark done or skip</span></summary><div class="gb">'+overdue.map(x=>taskRow(x,{skip:true})).join('')+'</div></details>'}
+ h+='<div class="section-h"><h2>Coming up</h2></div><div class="card">'+(upcoming.length?upcoming.slice(0,8).map(x=>taskRow(x,{})).join(''):'<p class="muted">Nothing else scheduled.</p>')+'</div>';
+ const finished=all.filter(x=>taskState(x.id));
+ if(finished.length){h+='<details class="guide"><summary><span class="t">Done or skipped ('+finished.length+')</span><span class="muted" style="font-size:.85rem">Tap Restore to undo</span></summary><div class="gb">'+finished.map(x=>'<div class="task done"><div class="body"><div class="title">'+esc(x.t)+'</div><span class="badge">'+(taskState(x.id)==='skip'?'Skipped':'Done')+'</span></div><button class="btn small ghost" data-act="restore-task" data-id="'+esc(x.id)+'">Restore</button></div>').join('')+'</div></details>'}
+ h+='<div class="section-h"><h2>Add a task</h2></div><form class="card form" id="taskForm"><div class="field wide"><label for="tf-t">Task</label><input type="text" id="tf-t" required maxlength="200"></div><div class="field"><label for="tf-d">Date (optional)</label><input type="date" id="tf-d"></div><div class="field"><button class="btn primary" type="submit">Add task</button></div></form>';
+ h+='<div class="card"><h3>Phone calendar</h3><p class="muted" style="font-size:.9rem">Download a calendar file and open it to add reminders to your phone. Each event alerts at 9 AM the day before. Your Oct 2026 reminders are already in your phone, so use <b>New only</b> to avoid duplicates.</p><button class="btn primary" data-act="ics-new">New only</button> <button class="btn" data-act="ics-all">All upcoming</button></div>';
+ const moot=TASKS.filter(x=>x.moot);
+ if(moot.length)h+='<p class="muted" style="font-size:.85rem">Hidden: '+moot.map(x=>esc(x.t)+' ('+esc(x.moot)+')').join('; ')+'</p>';
+ view.innerHTML=h;
+ const f=$('#taskForm');f.addEventListener('submit',e=>{e.preventDefault();const t=$('#tf-t').value.trim();if(!t)return;state.custom.push({id:'c'+Date.now(),t:t,d:$('#tf-d').value||''});save();render()});
+}
+
+function seedCard(s){
+ const open=openSeeds.has(String(s.id));const stg=state.stages[s.id]||0;const inv=(state.inv&&state.inv[s.id])||{};const oldSeed=inv.year&&isFinite(inv.year)&&today0().getFullYear()-Number(inv.year)>=3;
+ const rows=[['Start indoors',s.ind?s.ind.map(winLabel).join(', '):'—'],['Sow outdoors',s.sow?s.sow.map(winLabel).join(', '):'—'],['Transplant',s.tr?s.tr.map(winLabel).join(', '):'—'],['Spacing',s.sp],['Depth',s.dp],['Germination',s.gm],['Harvest',s.dt]];
+ return '<article class="card seed" data-seed="'+esc(s.id)+'">'
+ +'<button class="seed-head" data-act="toggle-seed" data-id="'+esc(s.id)+'" aria-expanded="'+open+'"><span><span class="name">'+esc(s.p)+'</span> <span class="var">'+esc(s.v)+'</span></span>'
+ +'<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+((inv.left==='Low'||inv.left==='Out')?'<span class="badge warn priv-only">'+esc(inv.left)+'</span>':'')+(s.hand?'<span class="badge hand">Your dates</span>':'')+'<span class="badge">'+esc(s.cat)+'</span></span></button>'
+ +'<div class="seed-meta">'+nextActionHTML(s)
+ +'<span class="priv-only"><label class="sr" for="st-'+esc(s.id)+'">Stage</label><select id="st-'+esc(s.id)+'" data-act="stage" data-id="'+esc(s.id)+'" style="width:auto;min-height:34px">'+STAGES.map((x,i)=>'<option value="'+i+'"'+(i===stg?' selected':'')+'>'+x+'</option>').join('')+'</select></span></div>'
+ +(open?'<div class="seed-body">'+'<div class="form priv-only" style="margin-bottom:10px"><div class="field"><label for="inv-'+esc(s.id)+'">Seed left</label><select id="inv-'+esc(s.id)+'" data-act="inv-left" data-id="'+esc(s.id)+'">'+['','Plenty','Some','Low','Out'].map(o=>'<option value="'+o+'"'+(inv.left===o?' selected':'')+'>'+(o||'Not checked')+'</option>').join('')+'</select></div><div class="field"><label for="invy-'+esc(s.id)+'">Packet year</label><input type="text" inputmode="numeric" maxlength="4" id="invy-'+esc(s.id)+'" data-act="inv-year" data-id="'+esc(s.id)+'" value="'+esc(inv.year||'')+'" placeholder="2026"></div></div>'+(oldSeed?'<p class="muted" style="font-size:.85rem">Seed from '+esc(inv.year)+' is '+(today0().getFullYear()-Number(inv.year))+' years old. Run a germination test on the Yard tab before relying on it.</p>':'')+'<div class="facts">'+rows.map(r=>'<div class="fact"><b>'+r[0]+'</b>'+esc(r[1])+'</div>').join('')+'</div><p>'+esc(s.n)+'</p>'
+  +'<div class="field priv-only"><label for="nt-'+esc(s.id)+'">My notes</label><textarea id="nt-'+esc(s.id)+'" data-act="note" data-id="'+esc(s.id)+'">'+esc(state.notes[s.id]||'')+'</textarea></div></div>':'')
+ +'</article>'}
+function seedList(){
+ const invOf=s=>(state.inv&&state.inv[s.id])||{};
+ let list=ALL.filter(s=>(seedFilter==='All'||(seedFilter==='Reorder'?(invOf(s).left==='Low'||invOf(s).left==='Out'):s.cat===seedFilter))&&(!seedQ||(s.p+' '+s.v).toLowerCase().indexOf(seedQ.toLowerCase())>=0));
+ if(seedSort==='az')list=list.slice().sort((a,b)=>(a.p+a.v).localeCompare(b.p+b.v));
+ else if(seedSort==='stage')list=list.slice().sort((a,b)=>(state.stages[b.id]||0)-(state.stages[a.id]||0));
+ else if(seedSort==='next')list=list.slice().sort((a,b)=>{const x=nextAction(a),y=nextAction(b);return (x?x.key:9e15)-(y?y.key:9e15)});
+ const head=seedFilter==='Reorder'?'<div class="card flag"><b>Reorder list</b><p class="muted" style="margin:4px 0 0;font-size:.9rem">Seeds marked Low or Out. Open a seed and set "Seed left" to add or remove it.</p></div>':'';
+ return head+'<p class="muted" style="font-size:.85rem">'+list.length+' shown</p>'+(list.length?list.map(seedCard).join(''):(seedFilter==='Reorder'?'<div class="card"><p class="muted">Nothing marked Low or Out.</p></div>':''))}
+function renderSeeds(){
+ const started=SEEDS.filter(s=>(state.stages[s.id]||0)>0).length;
+ const finished=SEEDS.filter(s=>(state.stages[s.id]||0)>=7).length;
+ const cats=['All','Flowers','Herbs','Vegetables','Beans & Peas','Extra packets'].concat(state.pub?[]:['Reorder']);
+ let h='<div class="section-h"><h2>Seeds</h2><span class="muted priv-only">'+started+' of 32 started · '+finished+' harvesting or done</span></div>'
+ +'<div class="bar priv-only" style="margin-bottom:12px"><i style="width:'+Math.round(started/32*100)+'%"></i></div>'
+ +'<div class="form" style="margin-bottom:10px"><div class="field wide"><label for="sq">Search</label><input type="search" id="sq" value="'+esc(seedQ)+'" placeholder="Basil, lupine, wildflower…"></div>'
+ +'<div class="field"><label for="ss">Sort</label><select id="ss"><option value="plan"'+(seedSort==='plan'?' selected':'')+'>Plan order</option><option value="next"'+(seedSort==='next'?' selected':'')+'>Next to plant</option><option value="az"'+(seedSort==='az'?' selected':'')+'>A to Z</option><option value="stage"'+(seedSort==='stage'?' selected':'')+'>Furthest along</option></select></div></div>'
+ +'<div class="chips" style="margin-bottom:12px">'+cats.map(c=>'<button class="chip" data-act="cat" data-id="'+esc(c)+'" aria-pressed="'+(c===seedFilter)+'">'+esc(c)+'</button>').join('')+'</div>'
+ +'<div id="seedList">'+seedList()+'</div>';
+ view.innerHTML=h;
+ $('#sq').addEventListener('input',e=>{seedQ=e.target.value;$('#seedList').innerHTML=seedList()});
+ $('#ss').addEventListener('change',e=>{seedSort=e.target.value;$('#seedList').innerHTML=seedList()});
+}
+
+function renderCal(){
+ const t=today0();if(!calYM)calYM={y:t.getFullYear(),m:t.getMonth()};
+ const y=calYM.y,m=calYM.m;
+ const groups={'Start indoors':[],'Sow outdoors':[],'Transplant':[]};
+ ALL.forEach(s=>{[['ind','Start indoors'],['sow','Sow outdoors'],['tr','Transplant']].forEach(k=>{(s[k[0]]||[]).forEach(w=>{const a=Number(w[0].slice(0,2))-1,b=Number(w[1].slice(0,2))-1;if(m>=a&&m<=b)groups[k[1]].push({s:s,w:w})})})});
+ const tasks=TASKS.concat(state.custom.map(c=>Object.assign({custom:true,a:'Mine'},c))).filter(x=>x.d&&Number(x.d.slice(0,4))===y&&Number(x.d.slice(5,7))-1===m).sort((a,b)=>a.d<b.d?-1:1);
+ let h='<div class="cal-head"><button class="btn" data-act="cal-prev" aria-label="Previous month">‹</button><h2>'+MONTHS[m]+' '+y+'</h2><button class="btn" data-act="cal-next" aria-label="Next month">›</button></div>';
+ if(m===4)h+='<div class="frost" style="margin-top:12px">Last frost window: about May 5–10</div>';
+ if(m===9)h+='<div class="frost" style="margin-top:12px">First fall frost: about Oct 5–10</div>';
+ h+='<div style="height:12px"></div>';
+ let any=false;
+ Object.keys(groups).forEach(g=>{const arr=groups[g];if(!arr.length)return;any=true;
+  h+='<div class="card"><h3>'+g+'</h3>'+arr.map(it=>'<div class="entry"><div><b>'+esc(it.s.p)+'</b> <span class="muted">'+esc(it.s.v)+'</span>'+(it.s.hand?' <span class="badge hand">Your dates</span>':'')+(it.s.cat==='Extra packets'?' <span class="badge">Packet</span>':'')+'</div><div class="r">'+winLabel(it.w)+'</div></div>').join('')+'</div>'});
+ if(!any)h+='<div class="card"><p class="muted">No planting windows this month.</p></div>';
+ if(tasks.length&&!state.pub)h+='<div class="card"><h3>Your reminders</h3>'+tasks.map(x=>taskRow(x,{})).join('')+'</div>';
+ h+='<p class="muted" style="font-size:.85rem">Windows repeat every year. Dates use a last frost of about May 5–10. Windows with a Your dates tag are your handwriting. The rest are planning ranges built from the packets and your reminders, so treat their end dates as rough.</p>';
+ view.innerHTML=h;
+}
+
+function renderLog(){
+ const kinds=['All'].concat(LOG_KINDS);
+ const opts='<option value="General">General</option><option value="Strawberries">Strawberries</option>'+ALL.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.p+' · '+s.v)+'</option>').join('');
+ const list=state.log.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).filter(l=>logFilter==='All'||l.kind===logFilter);
+ let h='<div class="section-h"><h2>Garden log</h2></div>';
+ const yH=today0().getFullYear();const HB=BEDS.map(b=>[b,nm(b)]).concat([['strip','Strawberry strip'],['yard','Elsewhere']]);
+ const crops=['Strawberries'].concat(ALL.filter(x=>x.cat!=='Extra packets').map(x=>x.p+' · '+x.v)).concat(['Other']);
+ const HY=state.harvest.filter(x=>String(x.date).slice(0,4)===String(yH));
+ const tot={};HY.forEach(x=>{const k=x.crop+'|'+x.unit;tot[k]=tot[k]||{crop:x.crop,unit:x.unit,amt:0,n:0};tot[k].amt+=nnum(x.amt);tot[k].n++});
+ const T=Object.values(tot).sort((a,b)=>a.crop.localeCompare(b.crop));
+ h+='<div class="section-h"><h2>Harvest '+yH+'</h2></div>'
+  +(T.length?'<div class="card tbl"><table><thead><tr><th>Crop</th><th class="num">Total</th><th class="num">Pickings</th></tr></thead><tbody>'+T.map(r=>'<tr><td>'+esc(r.crop)+'</td><td class="num">'+esc(Math.round(r.amt*100)/100)+' '+esc(r.unit)+'</td><td class="num">'+r.n+'</td></tr>').join('')+'</tbody></table></div>':'<div class="card"><p class="muted">No harvests logged for '+yH+' yet. Weigh or count each picking. At season end this shows what earned its space.</p></div>')
+  +'<form class="card form" id="harvForm"><div class="field"><label for="hf-d">Date</label><input type="date" id="hf-d" value="'+ymd(today0())+'" required></div>'
+  +'<div class="field wide"><label for="hf-c">Crop</label><select id="hf-c">'+crops.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div>'
+  +'<div class="field"><label for="hf-b">Where</label><select id="hf-b">'+HB.map(b=>'<option value="'+b[0]+'">'+esc(b[1])+'</option>').join('')+'</select></div>'
+  +'<div class="field"><label for="hf-a">Amount</label><input type="text" inputmode="decimal" id="hf-a" required></div>'
+  +'<div class="field"><label for="hf-u">Unit</label><select id="hf-u">'+['lb','oz','count','bunch','quart'].map(u=>'<option>'+u+'</option>').join('')+'</select></div>'
+  +'<div class="field wide"><label for="hf-n">Note</label><input type="text" id="hf-n" maxlength="120" placeholder="Quality, size, pests…"></div>'
+  +photoField('hf-ph')+'<div class="field"><button class="btn primary" type="submit">Add harvest</button></div></form>';
+ const HL=state.harvest.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,15);
+ if(HL.length)h+='<div class="card">'+HL.map(x=>'<div class="entry"><div><b>'+esc(x.date)+'</b> '+esc(x.crop)+' · '+esc(x.amt)+' '+esc(x.unit)+' <span class="muted">'+esc((HB.find(b=>b[0]===x.bed)||['',x.bed])[1])+'</span>'+(x.note?'<div class="muted" style="font-size:.85rem">'+esc(x.note)+'</div>':'')+photoBar('harvest',x)+'</div>'+delBtn('harvest',x)+'</div>').join('')+'</div>';
+ h+='<div class="section-h"><h2>Journal entries</h2></div>';
+ h+='<form class="card form" id="logForm"><div class="field"><label for="lf-d">Date</label><input type="date" id="lf-d" value="'+ymd(today0())+'" required></div>'
+ +'<div class="field"><label for="lf-k">Type</label><select id="lf-k">'+LOG_KINDS.map(k=>'<option>'+k+'</option>').join('')+'</select></div>'
+ +'<div class="field wide"><label for="lf-p">About</label><select id="lf-p">'+opts+'</select></div>'
+ +'<div class="field wide"><label for="lf-t">What happened</label><textarea id="lf-t" required maxlength="1000"></textarea></div>'
+ +photoField('lf-ph')+'<div class="field"><button class="btn primary" type="submit">Add entry</button></div></form>'
+ +'<div class="chips" style="margin:12px 0">'+kinds.map(k=>'<button class="chip" data-act="logf" data-id="'+k+'" aria-pressed="'+(k===logFilter)+'">'+k+'</button>').join('')+'</div>'
+ +(list.length?list.map(l=>'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><span class="badge">'+esc(l.kind)+'</span> <b>'+esc(l.plant==='General'||l.plant==='Strawberries'?l.plant:seedName(l.plant))+'</b></div><span class="mono muted">'+esc(l.date)+'</span></div><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(l.text)+'</p>'+photoBar('log',l)+delBtn('log',l)+'</div>').join(''):'<div class="card"><p class="muted">No entries yet.</p></div>');
+ view.innerHTML=h;
+ $('#logForm').addEventListener('submit',async e=>{e.preventDefault();const txt=$('#lf-t').value.trim();if(!txt)return;const b=$('#logForm button[type=submit]');if(b.disabled)return;
+  const rec={id:'l'+Date.now(),date:$('#lf-d').value,kind:$('#lf-k').value,plant:$('#lf-p').value,text:txt,photos:[]};
+  const f=$('#lf-ph');let r=null;if(assets&&f&&f.files&&f.files.length){b.disabled=true;r=await uploadFiles(f.files);rec.photos=r.ids}
+  state.log.push(rec);save();render();if(r)photoNote(r)});
+ $('#harvForm').addEventListener('submit',async e=>{e.preventDefault();const a=String($('#hf-a').value).trim();if(a===''||!isFinite(a)){warn('Enter the amount as a number.');return}const b=$('#harvForm button[type=submit]');if(b.disabled)return;
+  const rec={id:'h'+Date.now(),date:$('#hf-d').value,crop:$('#hf-c').value,bed:$('#hf-b').value,amt:a,unit:$('#hf-u').value,note:$('#hf-n').value.trim(),photos:[]};
+  const f=$('#hf-ph');let r=null;if(assets&&f&&f.files&&f.files.length){b.disabled=true;r=await uploadFiles(f.files);rec.photos=r.ids}
+  state.harvest.push(rec);save();render();if(r)photoNote(r)});
+}
+
+function cageBody(){
+ let tot=0;const rows=CAGE.map(r=>{const line=Math.round(r[1]*r[2]*100)/100;tot+=line;return '<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1]+'</td><td class="num">$'+line.toFixed(2)+'</td></tr>'}).join('');
+ return '<ul><li>Bed: 8 ft × 4 ft × about 22.5" (two stacked 2×12s per face). Posts stand 8 ft tall. Douglas Fir, charred (shou sugi ban).</li><li>The second 4×8 bed also has a wire cage, about 6 ft tall.</li><li>The four 4×4 posts sit <b>inside</b> the box. The wall boards wrap around the outside of the posts.</li><li>Wire panels on both long sides and the roof, held by 2×4 clamp boards with no staples, so any panel lifts out. The front and back are open.</li><li>2×4 top rails join the post tops.</li></ul>'
+ +'<h3>Materials (Home Depot)</h3><div class="tbl"><table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Cost</th></tr></thead><tbody>'+rows+'<tr><td><b>Total</b></td><td></td><td class="num"><b>$'+tot.toFixed(2)+'</b></td></tr></tbody></table></div>'
+ +'<h3>Build order</h3><ol><li>Level an 8 × 4 ft site with good drainage. Long axis north-south.</li><li>Cut and label lumber. Torch every board <b>before</b> assembly.</li><li>Stand and brace the posts plumb inside the corners.</li><li>Attach long-side 2×12s, then the ends, with structural screws (2 per board end). Check square by measuring diagonals.</li><li>Add lag screws with washers, then the 2×4 top rails (pre-drill).</li><li>Cut wire to fit, 1" smaller than each opening. Clamp it with 2×4 boards.</li></ol>'
+ +'<h3>Charring</h3><ul><li>Hold the flame 4–6" from the wood, long steady passes along the grain, an even dark char without burning deep. Let it cool 15–20 minutes, then wire-brush along the grain. Optional tung or boiled linseed oil.</li><li>Keep an ABC extinguisher and a connected hose close. Work on a non-flammable surface.</li><li><b>Never torch pressure-treated lumber.</b></li><li>Re-torch weathered spots every 2–3 years.</li></ul>'
+ +'<h3>Soil</h3><p>Mix 60% topsoil, 30% aged compost, 10% perlite or coarse sand. A foot deep takes about 32 cu ft. The full 22.5" takes about 60 cu ft. Top up 1–2" of compost each spring.</p>'
+ +'<h3>Planned door</h3><p>Hinged 2×4 frame with a diagonal brace, covered in the same wire, on 2–3 heavy-duty hinges, with a hook-and-eye latch.</p>'}
+
+function renderGuides(){
+ let h='<div class="section-h"><h2>Guides</h2><span class="muted" style="font-size:.85rem">'+(state.pub?'Showing public-ready pages only':'Tagged public-ready or private')+'</span></div>';
+ GUIDES.filter(g=>!(state.pub&&g.vis==='priv')).forEach(g=>{
+  const body=g.b==='__CAGE__'?cageBody():g.b;
+  h+='<details class="guide" id="'+g.id+'"><summary><span><span class="t">'+esc(g.t)+'</span><br><span class="muted" style="font-size:.85rem">'+esc(g.s)+'</span></span><span class="badge '+(g.vis==='pub'?'pub':'priv')+'">'+(g.vis==='pub'?'Public-ready':'Private')+'</span></summary><div class="gb">'+(g.vis==='pub'?'<p class="noprint" style="margin:10px 0 0"><button class="btn small" data-act="share-guide" data-id="'+g.id+'">Share this guide</button></p>':'')+body+'</div></details>'});
+ h+='<div class="backup priv-only"><h3>Backup</h3><p class="muted" style="font-size:.9rem">Copies your progress, notes, log and checklists as text you can paste somewhere safe. Photos are not in the text; they stay in your account.</p><button class="btn" data-act="backup">Copy backup</button><textarea id="backupBox" readonly hidden style="margin-top:8px" aria-label="Backup text"></textarea><h3 style="margin-top:16px">New season</h3><p class="muted" style="font-size:.9rem">Saves this season\'s seed stages, checklists and straw dates in the archive, then clears them. Your log, notes, beds, patches and task history stay.'+(Object.keys(state.archive||{}).length?' Archived seasons: '+Object.keys(state.archive).map(esc).join(', ')+'.':'')+'</p>'+(rollArm?'<button class="btn primary" data-act="rollover">Tap again to confirm</button> <button class="btn" data-act="rollcancel">Cancel</button>':'<button class="btn" data-act="rollover">Start a new season</button>')+'<h3 style="margin-top:16px">Phone app</h3><p class="muted" style="font-size:.9rem">Android or Chrome: tap Install app at the top. iPhone: open the site in Safari, tap Share, then Add to Home Screen. Once installed, it opens even with weak signal in the yard.</p><h3 style="margin-top:16px">Restore</h3><p class="muted" style="font-size:.9rem">Paste a backup here. This replaces what is on screen now.</p><textarea id="restoreBox" aria-label="Paste backup text"></textarea><button class="btn" data-act="restore" style="margin-top:8px">Restore backup</button></div>';
+ view.innerHTML=h;
+ view.querySelectorAll('input[data-chk]').forEach(i=>{i.checked=!!state.checks[i.dataset.chk]});
+}
+
+/* ---------- Yard tab ---------- */
+const CROPS=[['Tomato','Nightshade'],['Sweet pepper','Nightshade'],['Eggplant','Nightshade'],['Cucumber','Cucurbit'],['Brussels sprouts','Brassica'],['Turnip','Brassica'],['Other brassica (kale, cabbage, broccoli)','Brassica'],['Pole lima bean','Legume'],['Bush bean','Legume'],['Pole bean','Legume'],['Asparagus bean','Legume'],['Pea','Legume'],['Asparagus','Asparagus'],['Strawberries','Strawberry'],['Herbs','Herb or flower'],['Flowers','Herb or flower'],['Other','Other']];
+const BEDS=['b1','b2','b3'],DEFNAME={b1:'Bed 1',b2:'Bed 2',b3:'Oval metal bed'};
+function nm(b){return (state.bedNames&&state.bedNames[b])||DEFNAME[b]||b}
+function famOf(c){const r=CROPS.find(x=>x[0]===c);return r?r[1]:'Other'}
+function bedWarnings(){
+ const out=[];const L=state.bedlog;
+ L.forEach(e=>{
+  const f=famOf(e.crop);
+  const prev=L.filter(o=>o.bed===e.bed&&o.id!==e.id&&famOf(o.crop)===f&&Number(o.year)===Number(e.year)-1);
+  if(prev.length&&['Nightshade','Brassica','Cucurbit','Strawberry','Asparagus'].indexOf(f)>=0)out.push(esc(nm(e.bed))+' '+esc(e.year)+': '+esc(e.crop)+' follows '+esc(prev[0].crop)+' ('+esc(f)+') from '+esc(prev[0].year)+'. Rotate to a different bed if you can.');
+  if(f==='Strawberry'){const nn=L.filter(o=>o.bed===e.bed&&famOf(o.crop)==='Nightshade'&&Number(o.year)<Number(e.year)&&Number(e.year)-Number(o.year)<=2);if(nn.length)out.push(esc(nm(e.bed))+' '+esc(e.year)+': strawberries within 2 years of '+esc(nn[0].crop)+' (verticillium risk).')}
+ });
+ return out}
+function tempChart(list){
+ const pts=list.filter(t=>isFinite(t.inMin)&&isFinite(t.outMin)&&t.inMin!==''&&t.outMin!=='').sort((a,b)=>a.date<b.date?-1:1).slice(-40);
+ if(pts.length<2)return '<p class="muted">Add at least two nights with both lows to see the chart.</p>';
+ const W=640,H=220,pl=40,pr=12,pt=14,pb=28;
+ const vals=pts.map(t=>Number(t.inMin)).concat(pts.map(t=>Number(t.outMin)));
+ let lo=Math.floor(Math.min.apply(null,vals)-2),hi=Math.ceil(Math.max.apply(null,vals)+2);
+ const X=i=>pl+(W-pl-pr)*(i/(pts.length-1)),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+ const line=(k,cls)=>'<polyline fill="none" class="'+cls+'" stroke-width="2.5" points="'+pts.map((t,i)=>X(i).toFixed(1)+','+Y(Number(t[k])).toFixed(1)).join(' ')+'"/>'+pts.map((t,i)=>'<circle class="'+cls+'f" cx="'+X(i).toFixed(1)+'" cy="'+Y(Number(t[k])).toFixed(1)+'" r="'+(i===pts.length-1?4.5:3)+'"/>').join('');
+ const grid=[lo,Math.round((lo+hi)/2),hi].map(v=>'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="tg"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="tt">'+v+'°</text>').join('');
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Overnight low inside the cage and outside, in degrees Fahrenheit">'+grid+line('outMin','to')+line('inMin','ti')+'<text x="'+pl+'" y="'+(H-8)+'" class="tt">'+esc(pts[0].date)+'</text><text x="'+(W-pr)+'" y="'+(H-8)+'" text-anchor="end" class="tt">'+esc(pts[pts.length-1].date)+'</text></svg>'
+ +'<div class="chips" style="margin-top:6px"><span class="badge" style="border-color:var(--moss)">Inside cage low</span><span class="badge">Outside low</span></div>'}
+function renderYard(){
+ const y0=today0().getFullYear();
+ const beds=BEDS;
+ let h='<div class="section-h"><h2>Beds</h2></div>';
+ h+='<div class="grid two">'+beds.map(b=>{const rows=state.bedlog.filter(e=>e.bed===b).sort((a,c)=>Number(c.year)-Number(a.year));
+  return '<div class="card"><div class="field"><label for="bn-'+b+'">Bed name</label><input type="text" id="bn-'+b+'" data-act="bed-name" data-id="'+b+'" data-def="'+esc(DEFNAME[b])+'" value="'+esc(nm(b))+'" maxlength="40"></div>'
+  +'<div class="field" style="margin-top:6px"><label for="bd-'+b+'">Description</label><input type="text" id="bd-'+b+'" data-act="bed-note" data-id="'+b+'" value="'+esc((state.bedNotes||{})[b]||'')+'" maxlength="120" placeholder="Size, cage height, where it sits"></div>'
+  +(rows.length?rows.map(e=>'<div class="entry"><div><b>'+esc(e.year)+'</b> '+esc(e.crop)+' <span class="badge">'+esc(famOf(e.crop))+'</span>'+(e.note?'<div class="muted" style="font-size:.85rem">'+esc(e.note)+'</div>':'')+photoBar('bedlog',e)+'</div>'+delBtn('bedlog',e)+'</div>').join(''):'<p class="muted" style="margin:8px 0 0">Nothing recorded yet.</p>')+'</div>'}).join('')+'</div>';
+ const warn=bedWarnings();
+ h+=warn.length?'<div class="card flag"><b>Rotation check</b><ul style="margin:6px 0 0;padding-left:1.2em">'+warn.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>':'<p class="muted" style="font-size:.85rem">Rotation check: nothing to flag. It looks for the same plant family in the same bed two years running, and strawberries within 2 years of tomatoes or peppers.</p>';
+ h+='<form class="card form" id="bedForm"><div class="field"><label for="bf-b">Bed</label><select id="bf-b">'+beds.map(b=>'<option value="'+b+'">'+esc(nm(b))+'</option>').join('')+'</select></div>'
+  +'<div class="field"><label for="bf-y">Year</label><select id="bf-y">'+[y0-1,y0,y0+1,y0+2,y0+3].map(y=>'<option'+(y===y0+1?' selected':'')+'>'+y+'</option>').join('')+'</select></div>'
+  +'<div class="field wide"><label for="bf-c">Crop</label><select id="bf-c">'+CROPS.map(c=>'<option>'+esc(c[0])+'</option>').join('')+'</select></div>'
+  +'<div class="field wide"><label for="bf-n">Note (optional)</label><input type="text" id="bf-n" maxlength="120"></div><div class="field"><button class="btn primary" type="submit">Add to bed</button></div></form>';
+ // patches
+ const mixes=ALL.filter(s=>s.cat==='Extra packets').map(s=>s.p);
+ h+='<div class="section-h"><h2>Dormant-sown patches</h2></div>';
+ h+=state.patches.length?state.patches.slice().sort((a,b)=>a.sown<b.sown?1:-1).map(p=>'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>'+esc(p.mix)+'</b><div class="muted" style="font-size:.9rem">'+esc(p.where||'Location not noted')+'</div></div><span class="mono muted">sown '+esc(p.sown)+'</span></div>'
+  +'<div class="muted" style="font-size:.85rem;margin:6px 0">Check for sprouts from mid April to May.</div>'
+  +'<div class="field"><label for="pr-'+esc(p.id)+'">Result</label><select id="pr-'+esc(p.id)+'" data-act="patch-result" data-id="'+esc(p.id)+'">'+['Not checked yet','Came up well','Patchy','Nothing came up'].map(r=>'<option'+((p.result||'Not checked yet')===r?' selected':'')+'>'+r+'</option>').join('')+'</select></div>'
+  +photoBar('patches',p)+delBtn('patches',p)+'</div>').join(''):'<div class="card"><p class="muted">No patches yet. Add one for each labeled spot you sowed.</p></div>';
+ h+='<form class="card form" id="patchForm"><div class="field wide"><label for="pf-m">Mix or seed</label><select id="pf-m">'+mixes.map(m=>'<option>'+esc(m)+'</option>').join('')+'</select></div>'
+  +'<div class="field wide"><label for="pf-w">Where in the yard</label><input type="text" id="pf-w" maxlength="80"></div>'
+  +'<div class="field"><label for="pf-d">Date sown</label><input type="date" id="pf-d" value="'+ymd(today0())+'" required></div>'+photoField('pf-ph')+'<div class="field"><button class="btn primary" type="submit">Add patch</button></div></form>';
+ // temps, one chart per cage
+ const TB=['b1','b2',''],tname=b=>b?nm(b):'Cage not set';
+ let tc=TB.map(b=>{const L=state.temps.filter(t=>(t.bed||'')===b);if(!L.length)return '';
+  const both=L.filter(t=>t.inMin!==''&&t.outMin!==''&&isFinite(t.inMin)&&isFinite(t.outMin));
+  let gain='';if(both.length){const g=both.reduce((a,t)=>a+(Number(t.inMin)-Number(t.outMin)),0)/both.length;gain='<p><b>'+(g>=0?'+':'')+g.toFixed(1)+'°F</b> average difference between the inside and outside overnight low, over '+both.length+' night'+(both.length>1?'s':'')+'.</p>'}
+  const R=L.slice().sort((a,c)=>a.date<c.date?1:-1).slice(0,10);
+  return '<div class="card"><h3>'+esc(tname(b))+'</h3>'+gain+tempChart(L)
+   +'<div style="margin-top:8px">'+R.map(t=>'<div class="entry"><div><b>'+esc(t.date)+'</b> <span class="muted">'+esc(t.note||'')+'</span></div><div class="r">in '+esc(t.inMin||'–')+'/'+esc(t.inMax||'–')+' · out '+esc(t.outMin||'–')+'/'+esc(t.outMax||'–')+' <button class="btn small ghost" data-act="del-rec" data-k="temps" data-id="'+esc(t.id)+'">Delete</button></div></div>').join('')+'</div></div>'}).join('');
+ h+='<div class="section-h"><h2>Cage temperatures</h2></div><p class="muted" style="font-size:.9rem">Read a min/max thermometer inside a cage and one outside. Enter degrees Fahrenheit. Each cage gets its own chart, so the 8 ft and 6 ft cages can be compared.</p>'
+  +(tc||'<div class="card"><p class="muted">No readings yet.</p></div>');
+ h+='<form class="card form" id="tempForm"><div class="field"><label for="tf2-g">Cage</label><select id="tf2-g">'+['b1','b2'].map(b=>'<option value="'+b+'">'+esc(nm(b))+'</option>').join('')+'</select></div><div class="field"><label for="tf2-d">Date</label><input type="date" id="tf2-d" value="'+ymd(today0())+'" required></div>'
+  +'<div class="field"><label for="tf2-a">Inside low</label><input type="text" inputmode="decimal" id="tf2-a"></div><div class="field"><label for="tf2-b">Inside high</label><input type="text" inputmode="decimal" id="tf2-b"></div>'
+  +'<div class="field"><label for="tf2-c">Outside low</label><input type="text" inputmode="decimal" id="tf2-c"></div><div class="field"><label for="tf2-e">Outside high</label><input type="text" inputmode="decimal" id="tf2-e"></div>'
+  +'<div class="field wide"><label for="tf2-n">Setup (plastic, row cover, none)</label><input type="text" id="tf2-n" maxlength="80"></div><div class="field"><button class="btn primary" type="submit">Add reading</button></div></form>';
+ // seed saving
+ h+='<div class="section-h"><h2>Seed tests and saved seed</h2></div>';
+ h+=state.seedlog.length?'<div class="card">'+state.seedlog.slice().sort((a,b)=>a.date<b.date?1:-1).map(r=>'<div class="entry"><div><span class="badge">'+esc(r.type)+'</span> <b>'+esc(r.plant)+'</b>'+(r.type==='Germination test'&&Number(r.n)>0?' <span class="mono">'+esc(r.sprouted||0)+' of '+esc(r.n)+' = '+Math.round(Number(r.sprouted||0)/Number(r.n)*100)+'%</span>':'')+(r.note?'<div class="muted" style="font-size:.85rem">'+esc(r.note)+'</div>':'')+'</div><div class="r">'+esc(r.date)+' <button class="btn small ghost" data-act="del-rec" data-k="seedlog" data-id="'+esc(r.id)+'">Delete</button></div></div>').join('')+'</div>':'<div class="card"><p class="muted">Nothing yet. A germination test: soak or damp-paper 20 seeds, count the sprouts, enter both numbers. Try it on the older lupine seed.</p></div>';
+ h+='<form class="card form" id="seedForm"><div class="field"><label for="sf-t">Type</label><select id="sf-t"><option>Germination test</option><option>Saved seed</option></select></div>'
+  +'<div class="field wide"><label for="sf-p">Plant</label><input type="text" id="sf-p" list="sf-list" required maxlength="80"><datalist id="sf-list">'+ALL.map(s=>'<option value="'+esc(s.p+' · '+s.v)+'"></option>').join('')+'</datalist></div>'
+  +'<div class="field"><label for="sf-d">Date</label><input type="date" id="sf-d" value="'+ymd(today0())+'" required></div>'
+  +'<div class="field"><label for="sf-n">Seeds tested</label><input type="text" inputmode="numeric" id="sf-n"></div><div class="field"><label for="sf-s">Sprouted</label><input type="text" inputmode="numeric" id="sf-s"></div>'
+  +'<div class="field wide"><label for="sf-o">Note</label><input type="text" id="sf-o" maxlength="120"></div><div class="field"><button class="btn primary" type="submit">Add entry</button></div></form>';
+ view.innerHTML=h;
+ const num=v=>{v=String(v).trim();return v!==''&&isFinite(v)?v:''};
+ $('#bedForm').addEventListener('submit',e=>{e.preventDefault();state.bedlog.push({id:'b'+Date.now(),bed:$('#bf-b').value,year:$('#bf-y').value,crop:$('#bf-c').value,note:$('#bf-n').value.trim()});save();render()});
+ $('#patchForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('#patchForm button[type=submit]');if(b.disabled)return;
+  const rec={id:'p'+Date.now(),mix:$('#pf-m').value,where:$('#pf-w').value.trim(),sown:$('#pf-d').value,result:'Not checked yet',photos:[]};
+  const f=$('#pf-ph');let r=null;if(assets&&f&&f.files&&f.files.length){b.disabled=true;r=await uploadFiles(f.files);rec.photos=r.ids}
+  state.patches.push(rec);save();render();if(r)photoNote(r)});
+ $('#tempForm').addEventListener('submit',e=>{e.preventDefault();state.temps.push({id:'t'+Date.now(),bed:$('#tf2-g').value,date:$('#tf2-d').value,inMin:num($('#tf2-a').value),inMax:num($('#tf2-b').value),outMin:num($('#tf2-c').value),outMax:num($('#tf2-e').value),note:$('#tf2-n').value.trim()});save();render()});
+ $('#seedForm').addEventListener('submit',e=>{e.preventDefault();state.seedlog.push({id:'s'+Date.now(),type:$('#sf-t').value,plant:$('#sf-p').value.trim(),date:$('#sf-d').value,n:num($('#sf-n').value),sprouted:num($('#sf-s').value),note:$('#sf-o').value.trim()});save();render()});
+}
+
+/* ---------- Calendar export ---------- */
+function icsEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(l){const out=[];while(l.length>74){out.push(l.slice(0,74));l=' '+l.slice(74)}out.push(l);return out.join('\r\n')}
+function buildIcs(onlyNew){const t0=ymd(today0());const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+ const list=TASKS.filter(x=>!x.moot&&(!onlyNew||!/^t\d/.test(x.id))).concat(state.custom.map(c=>Object.assign({a:'Mine'},c))).filter(x=>x.d&&x.d>=t0&&!state.done[x.id]).sort((a,b)=>a.d<b.d?-1:1);
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Garden Notes//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ list.forEach(x=>{const d=x.d.replace(/-/g,'');const n=pd(x.d);n.setDate(n.getDate()+1);
+  L.push('BEGIN:VEVENT','UID:garden-'+x.id+'-'+d+'@gardennotes','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+ymd(n).replace(/-/g,''),icsFold('SUMMARY:Garden: '+icsEsc(x.t)));
+  if(x.note)L.push(icsFold('DESCRIPTION:'+icsEsc(x.note)));
+  L.push('BEGIN:VALARM','ACTION:DISPLAY',icsFold('DESCRIPTION:'+icsEsc(x.t)),'TRIGGER:-PT15H','END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');return {text:L.join('\r\n')+'\r\n',n:list.length}}
+async function exportIcs(onlyNew){const r=buildIcs(onlyNew);if(!r.n){warn('No upcoming reminders to export.');return}
+ const name=onlyNew?'garden-new-reminders.ics':'garden-all-reminders.ics';
+ try{
+  if(dl){await dl.save({filename:name,data:r.text});setStatus('Calendar file ready ('+r.n+' reminders)');return}
+  const b=new Blob([r.text],{type:'text/calendar'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1000);setStatus('Calendar file ready ('+r.n+' reminders)');
+ }catch(e){warn('The download did not go through. Try again.')}}
+/* ---------- Print ---------- */
+let printPrev=null;
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc='1';d.open=true}});if(tab==='seeds'){printPrev=new Set(openSeeds);ALL.forEach(x=>openSeeds.add(String(x.id)));const sl=$('#seedList');if(sl)sl.innerHTML=seedList()}});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc});if(printPrev){openSeeds=printPrev;printPrev=null;const sl=$('#seedList');if(sl)sl.innerHTML=seedList()}});
+
+/* ---------- Water tab ---------- */
+function wcfg(){const w=Object.assign({area:97,target:1,barrels:2,gal:60,roof:''},state.water||{});return w}
+function nnum(v){v=Number(v);return isFinite(v)?v:0}
+function waterWeek(end){const e=new Date(end);const st=new Date(e);st.setDate(st.getDate()-6);const a=ymd(st),b=ymd(e);const L=state.waterlog.filter(x=>x.date>=a&&x.date<=b);return{rain:L.reduce((t,x)=>t+nnum(x.rain),0),gal:L.reduce((t,x)=>t+nnum(x.gal),0),a:a,b:b}}
+function waterChart(){const w=wcfg(),A=Math.max(1,nnum(w.area));const t0=today0();const wk=[];for(let i=7;i>=0;i--){const e=new Date(t0);e.setDate(e.getDate()-i*7);const r=waterWeek(e);wk.push({lab:fmtD(pd(r.a)),rain:r.rain,wat:r.gal/(A*0.623)})}
+ if(!state.waterlog.length)return '<p class="muted">Log rain or watering to see the last 8 weeks.</p>';
+ const W=640,H=200,pl=36,pb=28,pt=10,mx=Math.max(1.5,nnum(w.target)*1.2,...wk.map(x=>x.rain+x.wat));const bw=(W-pl-10)/wk.length;
+ const Y=v=>pt+(H-pt-pb)*(1-v/mx);let g='';
+ [0,nnum(w.target),mx].forEach(v=>{g+='<line x1="'+pl+'" x2="'+(W-10)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="tg"/><text x="'+(pl-4)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="tt">'+v.toFixed(1)+'"</text>'});
+ wk.forEach((x,i)=>{const x0=pl+i*bw+bw*0.18,ww=bw*0.64;const yr=Y(x.rain),yw=Y(x.rain+x.wat);
+  g+='<rect class="wr" x="'+x0.toFixed(1)+'" y="'+yr.toFixed(1)+'" width="'+ww.toFixed(1)+'" height="'+(Y(0)-yr).toFixed(1)+'"/>';
+  g+='<rect class="ww" x="'+x0.toFixed(1)+'" y="'+yw.toFixed(1)+'" width="'+ww.toFixed(1)+'" height="'+(yr-yw).toFixed(1)+'"/>';
+  if(i%2===1||i===wk.length-1)g+='<text x="'+(x0+ww/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="tt">'+esc(x.lab)+'</text>'});
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Rain and watering per week, in inches, last 8 weeks">'+g+'</svg><div class="chips" style="margin-top:6px"><span class="badge" style="border-color:var(--info)">Rain</span><span class="badge" style="border-color:var(--moss)">You watered</span><span class="muted" style="font-size:.8rem">Line = weekly target. Weeks end on the date shown.</span></div>'}
+function renderWater(){
+ const w=wcfg(),A=Math.max(0,nnum(w.area)),T=nnum(w.target),cap=nnum(w.barrels)*nnum(w.gal);const t0=today0(),m=t0.getMonth();
+ const wk=waterWeek(t0);const watIn=A?wk.gal/(A*0.623):0;const needIn=Math.max(0,T-wk.rain-watIn);const needGal=needIn*A*0.623;const weekGal=T*A*0.623;
+ const lastB=state.waterlog.filter(x=>x.barrel!==''&&x.barrel!=null&&isFinite(x.barrel)).sort((a,b)=>a.date<b.date?1:-1)[0];
+ const season=m>=3&&m<=9;
+ let h='<div class="section-h"><h2>Water</h2></div>';
+ let verdict;
+ if(!season)verdict='<div class="muted mono">Off-season</div><div class="big">No watering needed</div><p class="muted">Barrels should be drained and the diverter switched to winter. The winter checklist is in the Rain barrel guide.</p>';
+ else if(needIn<=0.05)verdict='<div class="muted mono">Last 7 days</div><div class="big">Skip watering</div><p class="muted">'+wk.rain.toFixed(2)+'" of rain'+(wk.gal?' plus '+Math.round(wk.gal)+' gal watered':'')+' meets the '+T+'" weekly target.</p>';
+ else verdict='<div class="muted mono">Last 7 days</div><div class="big">Water about '+Math.round(needGal)+' gal</div><p class="muted">'+wk.rain.toFixed(2)+'" of rain'+(wk.gal?' and '+Math.round(wk.gal)+' gal watered':'')+' so far. That leaves '+needIn.toFixed(2)+'" short of the '+T+'" target across '+A+' sq ft. Split it into 2 deep waterings, early in the day, at the soil.</p>';
+ h+='<div class="grid two"><div class="card '+(season&&needIn>0.05?'flag':'good')+'">'+verdict+'</div>';
+ let sup='<div class="muted mono">Barrels</div>';
+ if(lastB){const g=Math.min(cap||Infinity,nnum(lastB.barrel));const days=weekGal>0?g/(weekGal/7):0;sup+='<div class="big">'+Math.round(g)+' of '+cap+' gal</div><p class="muted">Read '+esc(lastB.date)+'. That is about '+Math.round(days)+' days of watering with no rain.</p>'}
+ else sup+='<div class="big">'+cap+' gal capacity</div><p class="muted">Add a barrel reading to the log to see how many days of water you have. A full system is about '+(weekGal>0?Math.round(cap/(weekGal/7)):0)+' days.</p>';
+ h+='<div class="card">'+sup+'</div></div>';
+ h+='<div class="card">'+waterChart()+'</div>';
+ // log form
+ h+='<div class="section-h"><h2>Log rain, watering or barrels</h2></div><form class="card form" id="waterForm"><div class="field"><label for="wf-d">Date</label><input type="date" id="wf-d" value="'+ymd(t0)+'" required></div>'
+  +'<div class="field"><label for="wf-r">Rain (inches)</label><input type="text" inputmode="decimal" id="wf-r" placeholder="0.5"></div>'
+  +'<div class="field"><label for="wf-g">Watered (gallons)</label><input type="text" inputmode="decimal" id="wf-g" placeholder="20"></div>'
+  +'<div class="field"><label for="wf-b">Barrels now (gallons)</label><input type="text" inputmode="decimal" id="wf-b" placeholder="'+cap+'"></div>'
+  +'<div class="field wide"><label for="wf-n">Note</label><input type="text" id="wf-n" maxlength="120" placeholder="Soaker hose, Bed 1, overflowed…"></div>'
+  +'<div class="field"><button class="btn primary" type="submit">Add</button></div></form>';
+ const L=state.waterlog.slice().sort((a,b)=>a.date<b.date?1:-1);
+ if(L.length){const roof=nnum(w.roof);h+='<div class="card">'+L.slice(0,20).map(x=>{const parts=[];if(nnum(x.rain))parts.push(esc(x.rain)+'" rain');if(nnum(x.gal))parts.push(esc(x.gal)+' gal watered');if(x.barrel!==''&&x.barrel!=null)parts.push('barrels '+esc(x.barrel)+' gal');
+  const catchTxt=(roof>0&&nnum(x.rain)>0)?'<div class="muted" style="font-size:.85rem">Roof could catch about '+Math.round(roof*nnum(x.rain)*0.623*0.8)+' gal'+(cap&&roof*nnum(x.rain)*0.623*0.8>cap?' (more than the '+cap+' gal the barrels hold)':'')+'.</div>':'';
+  return '<div class="entry"><div><b>'+esc(x.date)+'</b> '+parts.join(' · ')+(x.note?'<div class="muted" style="font-size:.85rem">'+esc(x.note)+'</div>':'')+catchTxt+'</div>'+delBtn('waterlog',x)+'</div>'}).join('')+'</div>'}
+ // soil temperature
+ const ST=state.soiltemp.slice().sort((a,b)=>a.date<b.date?1:-1);
+ const lastBy=b=>ST.find(x=>x.bed===b);
+ const ready=t=>{t=nnum(t);const r=[];r.push(t>=40?'✓ peas':'✗ peas (40°F+)');r.push(t>=60?'✓ tomato and pepper transplants':'✗ tomatoes and peppers (60°F+)');r.push(t>=70?'✓ pole lima and beans':'✗ limas (70°F+)');return r.join(' · ')};
+ h+='<div class="section-h"><h2>Soil temperature</h2></div><div class="card"><p class="muted" style="margin-top:0;font-size:.9rem">Push a soil thermometer about 4" deep, in the morning. The limas\' 70°F is from the packet notes. The 40°F and 60°F marks are common rules of thumb.</p>'
+  +['b1','b2','b3'].map(b=>{const x=lastBy(b);return '<div class="entry"><div><b>'+esc(nm(b))+'</b>'+(x?'<div class="muted" style="font-size:.85rem">'+esc(ready(x.temp))+'</div>':'')+'</div><div class="r">'+(x?esc(x.temp)+'°F · '+esc(x.date):'no reading')+'</div></div>'}).join('')+'</div>';
+ h+='<form class="card form" id="soilForm"><div class="field"><label for="sf2-b">Bed</label><select id="sf2-b">'+['b1','b2','b3'].map(b=>'<option value="'+b+'">'+esc(nm(b))+'</option>').join('')+'</select></div><div class="field"><label for="sf2-d">Date</label><input type="date" id="sf2-d" value="'+ymd(t0)+'" required></div><div class="field"><label for="sf2-t">Soil °F</label><input type="text" inputmode="decimal" id="sf2-t" required></div><div class="field"><button class="btn primary" type="submit">Add reading</button></div></form>';
+ if(ST.length)h+='<div class="card">'+ST.slice(0,10).map(x=>'<div class="entry"><div><b>'+esc(x.date)+'</b> '+esc(nm(x.bed))+'</div><div class="r">'+esc(x.temp)+'°F '+delBtn('soiltemp',x)+'</div></div>').join('')+'</div>';
+ // settings
+ h+='<div class="section-h"><h2>Setup</h2></div><form class="card form" id="waterCfg">'
+  +'<div class="field"><label for="wc-a">Bed area (sq ft)</label><input type="text" inputmode="decimal" id="wc-a" value="'+esc(w.area)+'"></div>'
+  +'<div class="field"><label for="wc-t">Weekly target (inches)</label><input type="text" inputmode="decimal" id="wc-t" value="'+esc(w.target)+'"></div>'
+  +'<div class="field"><label for="wc-n">Barrels</label><input type="text" inputmode="numeric" id="wc-n" value="'+esc(w.barrels)+'"></div>'
+  +'<div class="field"><label for="wc-g">Gallons each</label><input type="text" inputmode="decimal" id="wc-g" value="'+esc(w.gal)+'"></div>'
+  +'<div class="field"><label for="wc-r">Roof area to the downspout (sq ft)</label><input type="text" inputmode="decimal" id="wc-r" value="'+esc(w.roof)+'" placeholder="length × width, from above"></div>'
+  +'<div class="field"><button class="btn" type="submit">Save setup</button></div></form>'
+  +'<p class="muted" style="font-size:.85rem">Default area 97 sq ft = two 4×8 beds (64) + the oval bed (about 11) + the strawberry strip (about 22, an estimate). Measure the roof from the ground footprint, not the slope. Math: gallons = sq ft × inches × 0.623. The roof estimate assumes 80% capture. The 1" a week target is a common rule of thumb. Raise it in July heat, lower it for established perennials.</p>';
+ view.innerHTML=h;
+ const num=v=>{v=String(v).trim();return v!==''&&isFinite(v)?v:''};
+ $('#waterForm').addEventListener('submit',e=>{e.preventDefault();const r=num($('#wf-r').value),g=num($('#wf-g').value),b=num($('#wf-b').value),n=$('#wf-n').value.trim();if(r===''&&g===''&&b===''&&!n){warn('Enter rain, gallons watered or a barrel level.');return}
+  state.waterlog.push({id:'w'+Date.now(),date:$('#wf-d').value,rain:r,gal:g,barrel:b,note:n});save();render()});
+ $('#soilForm').addEventListener('submit',e=>{e.preventDefault();const v=String($('#sf2-t').value).trim();if(v===''||!isFinite(v)){warn('Enter the soil temperature as a number.');return}state.soiltemp.push({id:'st'+Date.now(),bed:$('#sf2-b').value,date:$('#sf2-d').value,temp:v});save();render()});
+ $('#waterCfg').addEventListener('submit',e=>{e.preventDefault();state.water={area:num($('#wc-a').value)||97,target:num($('#wc-t').value)||1,barrels:num($('#wc-n').value)||0,gal:num($('#wc-g').value)||0,roof:num($('#wc-r').value)};save();render();setStatus('Setup saved')});
+}
+
+/* ---------- Events ---------- */
+function applyPub(){document.body.classList.toggle('pub-mode',!!state.pub)}
+document.addEventListener('click',function(e){
+ const nb=e.target.closest('.nav button');if(nb){tab=nb.dataset.tab;location.hash=tab;render();window.scrollTo(0,0);return}
+ if(e.target.closest('#printBtn')){try{window.print()}catch(x){warn('Printing is not available here. Use your browser menu.')}return}
+ if(e.target.closest('#authBtn')){if(!FB)return;(signedIn?FB.signOut():FB.signIn()).catch(()=>warn('Sign-in did not finish. Try again.'));return}
+ if(e.target.closest('#pubToggle')){state.pub=!state.pub;save();render();return}
+ const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act,id=el.dataset.id;
+ if(act!=='rm-photo')phArm='';if(act!=='del-rec')delArm='';
+ if(act==='toggle-seed'){const k=String(id);if(openSeeds.has(k))openSeeds.delete(k);else openSeeds.add(k);const card=el.closest('.seed');const s=ALL.find(x=>String(x.id)===k);card.outerHTML=seedCard(s);const nc=$('[data-seed="'+k+'"] .seed-head');if(nc)nc.focus()}
+ else if(act==='cat'){seedFilter=id;renderSeeds()}
+ else if(act==='share-guide'){const g=GUIDES.find(x=>x.id===id);if(!g)return;const url=location.origin+location.pathname+'#guides/'+id;
+  if(navigator.share){navigator.share({title:g.t,text:g.s,url:url}).catch(()=>{})}
+  else{try{navigator.clipboard.writeText(url).then(()=>setStatus('Link copied'),()=>warn('Copy this link: '+url))}catch(x){warn('Copy this link: '+url)}}}
+ else if(act==='ics-new'){exportIcs(true)}
+ else if(act==='ics-all'){exportIcs(false)}
+ else if(act==='skip-task'){state.done[id]='skip';save();render()}
+ else if(act==='straw-freeze'){state.straw={freeze:ymd(today0())};state.checks.st1=true;state.log.push({id:'l'+Date.now(),date:ymd(today0()),kind:'Weather',plant:'Strawberries',text:'Hard freeze (28°F or lower) logged. Time to cover the strawberries.'});save();render()}
+ else if(act==='straw-on'){state.straw=Object.assign({},state.straw,{on:ymd(today0())});state.checks.st2=true;state.log.push({id:'l'+Date.now(),date:ymd(today0()),kind:'Observation',plant:'Strawberries',text:'Straw put on the strawberries.'});save();render()}
+ else if(act==='straw-undo'){state.straw={};state.checks.st1=false;state.checks.st2=false;save();render()}
+ else if(act==='rm-photo'){e.preventDefault();const key=el.dataset.k+'|'+id+'|'+el.dataset.ph;if(phArm!==key){phArm=key;render();return}phArm='';
+  const L=state[el.dataset.k];const rec=Array.isArray(L)&&L.find(x=>x.id===id);if(rec){rec.photos=(rec.photos||[]).filter(p=>p!==el.dataset.ph);purge([el.dataset.ph]);save();render()}}
+ else if(act==='del-rec'){const k=el.dataset.k;const L=state[k];if(!Array.isArray(L))return;const rec=L.find(x=>x.id===id);const ph=rec&&Array.isArray(rec.photos)?rec.photos:[];
+  if(ph.length&&delArm!==k+'|'+id){delArm=k+'|'+id;render();return}delArm='';purge(ph);state[k]=L.filter(x=>x.id!==id);save();render()}
+ else if(act==='rollover'){if(!rollArm){rollArm=true;render()}else{rollArm=false;const y=String(today0().getFullYear());state.archive[y]={stages:state.stages,checks:state.checks,straw:state.straw,saved:ymd(today0())};state.stages={};state.checks={};state.straw={};save();render();setStatus('New season started')}}
+ else if(act==='rollcancel'){rollArm=false;render()}
+ else if(act==='restore-task'){delete state.done[id];save();render()}
+ else if(act==='restore'){const box=$('#restoreBox');try{const o=JSON.parse(box.value);if(!o||typeof o!=='object'||Array.isArray(o)||!o.stages)throw 0;state=mergeState(o);save();render();setStatus('Backup restored')}catch(x){setStatus('That text is not a valid backup')}}
+ else if(act==='del-task'){state.custom=state.custom.filter(c=>c.id!==id);save();render()}
+ else if(act==='cal-prev'){calYM.m--;if(calYM.m<0){calYM.m=11;calYM.y--}renderCal()}
+ else if(act==='cal-next'){calYM.m++;if(calYM.m>11){calYM.m=0;calYM.y++}renderCal()}
+ else if(act==='logf'){logFilter=id;renderLog()}
+ else if(act==='del-log'){state.log=state.log.filter(l=>l.id!==id);save();renderLog()}
+ else if(act==='backup'){const txt=JSON.stringify(state,null,1);const box=$('#backupBox');box.value=txt;box.hidden=false;box.select();
+  try{navigator.clipboard.writeText(txt).then(()=>setStatus('Backup copied'),()=>setStatus('Select the text to copy'))}catch(x){setStatus('Select the text to copy')}}
+});
+document.addEventListener('change',async function(e){
+ const el=e.target;
+ if(el.matches('input[data-act="add-photo"]')){const k=el.dataset.k,id=el.dataset.id;if(!assets||!el.files||!el.files.length)return;el.disabled=true;
+  const r=await uploadFiles(el.files);const L=state[k];const rec=Array.isArray(L)&&L.find(x=>x.id===id);
+  if(rec&&r.ids.length){rec.photos=(Array.isArray(rec.photos)?rec.photos:[]).concat(r.ids);save()}render();photoNote(r);return}
+ if(el.matches('[data-act="inv-left"]')||el.matches('[data-act="inv-year"]')){state.inv=state.inv||{};const k=el.dataset.id;const o=Object.assign({},state.inv[k]||{});if(el.dataset.act==='inv-left')o.left=el.value;else o.year=el.value.trim();state.inv[k]=o;save();if(el.dataset.act==='inv-left'){const c=el.closest('.seed');const sd=ALL.find(x=>String(x.id)===String(k));if(c&&sd){c.outerHTML=seedCard(sd)}}return}
+ if(el.matches('[data-act="bed-note"]')){state.bedNotes=state.bedNotes||{};state.bedNotes[el.dataset.id]=el.value.trim();save();return}
+ if(el.matches('[data-act="toggle-task"]')){if(el.checked)state.done[el.dataset.id]='done';else delete state.done[el.dataset.id];save();render();return}
+ if(el.matches('[data-act="stage"]')){state.stages[el.dataset.id]=Number(el.value);save();return}
+ if(el.matches('[data-act="note"]')){state.notes[el.dataset.id]=el.value;save();return}
+ if(el.matches('[data-act="patch-result"]')){const p=state.patches.find(x=>x.id===el.dataset.id);if(p){p.result=el.value;save()}return}
+ if(el.matches('[data-act="bed-name"]')){state.bedNames[el.dataset.id]=el.value.trim()||el.dataset.def;save();return}
+ if(el.matches('input[data-chk]')){state.checks[el.dataset.chk]=el.checked;save()}
+});
+function openGuide(gid){const el=document.getElementById(gid);if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView({block:'start'})}}
+window.addEventListener('hashchange',function(){const h=location.hash.slice(1);const m=h.match(/^guides\/(g-[\w-]+)$/);if(m){tab='guides';render();openGuide(m[1]);return}if(TABS.indexOf(h)>=0&&h!==tab){tab=h;render()}});
+
+/* ---------- Phone app ---------- */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=document.getElementById('installBtn');if(b)b.hidden=false});
+document.addEventListener('click',e=>{if(!e.target.closest('#installBtn')||!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;const b=document.getElementById('installBtn');if(b)b.hidden=true})});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
+/* ---------- Boot ---------- */
+(function boot(){
+ const ls=localLoad();if(ls)state=mergeState(ls);
+ const h=location.hash.slice(1);const gm=h.match(/^guides\/(g-[\w-]+)$/);if(gm)tab='guides';else if(TABS.indexOf(h)>=0)tab=h;
+ render();setStatus('Saved on this device');
+ if(gm)setTimeout(()=>openGuide(gm[1]),0);
+ initRemote();
+})();
+})();
+</script>
+</body>
+</html>
